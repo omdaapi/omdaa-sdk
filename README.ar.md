@@ -49,7 +49,9 @@
 | Webhooks | بلا حدود |
 | Omdaa AI (Groq / OpenRouter) | بلا حدود |
 | مفاتيح API ولوحة التحكم | مجاني |
-| خادم MCP لـ Cursor | مجاني |
+| خادم MCP لـ Cursor (109 أداة) | مجاني |
+| Omdaa Mail عبر MCP | مجاني |
+| مجموعات · حملات · استطلاعات · مساعد AI | مجاني |
 
 API الإنتاج: `https://omdaa.com/api/v1` · التوثيق: `https://omdaa.net`
 
@@ -86,7 +88,7 @@ API الإنتاج: `https://omdaa.com/api/v1` · التوثيق: `https://omdaa
 }
 ```
 
-**أدوات MCP v2.3 (109):** تحكم كامل — جلسات · رسائل/صندوق وارد/AI · مجموعات · حملات · استطلاعات · webhooks · **Omdaa Mail (13)** · تكاملات · geo · ملف/إحصائيات · مفاتيح API. الكتالوج: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · البلجن: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/).
+**أدوات MCP v2.3.0 (109):** تحكم كامل — جلسات · رسائل/صندوق وارد/AI · مجموعات · حملات · استطلاعات · webhooks · **Omdaa Mail (13)** · تكاملات · geo · ملف/إحصائيات · مفاتيح API. الكتالوج: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · البلجن: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/).
 
 ---
 
