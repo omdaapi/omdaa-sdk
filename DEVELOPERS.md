@@ -19,7 +19,7 @@ Developer reference: languages, libraries, MCP, n8n, and platform capabilities.
 
 | Language | Package | Install |
 |----------|---------|---------|
-| **Node.js / TypeScript** | `omdaa-api-client` | `npm install omdaa-api-client` |
+| **Node.js / TypeScript** | `omdaa-api-client` | `npm install @omdaafreeapi/omdaa-api-client` |
 | **PHP 8.1+** | `omdaa/omdaa-php` | `composer require omdaa/omdaa-php` |
 | **Python 3.9+** | `omdaa-api-client` | `pip install omdaa-api-client` |
 | **Go 1.21+** | `github.com/omdaapi/omdaa-sdk/packages/omdaa-go` | `go get github.com/omdaapi/omdaa-sdk/packages/omdaa-go@v1.1.1` |

@@ -5,13 +5,13 @@ Official JavaScript/TypeScript client for the [Omdaa](https://omdaa.com) WhatsAp
 ## Installation
 
 ```bash
-npm install omdaa-api-client
+npm install @omdaafreeapi/omdaa-api-client
 ```
 
 ## Quick Start
 
 ```javascript
-const { OmdaaClient } = require('omdaa-api-client');
+const { OmdaaClient } = require('@omdaafreeapi/omdaa-api-client');
 
 const client = new OmdaaClient({
   apiKey: 'your-api-key', // From Omdaa dashboard (API Keys)
@@ -36,7 +36,7 @@ await client.webhooks.set({ url: 'https://yoursite.com/webhook', enabled: true }
 ## TypeScript / ESM
 
 ```typescript
-import { OmdaaClient, OmdaaError } from 'omdaa-api-client';
+import { OmdaaClient, OmdaaError } from '@omdaafreeapi/omdaa-api-client';
 
 const client = new OmdaaClient({ apiKey: process.env.OMDAA_API_KEY! });
 

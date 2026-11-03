@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.2.0] - 2026-11-03 — SDK packages
 
 ### Added
+- **npm:** `@omdaafreeapi/omdaa-api-client@1.2.0` submitted (staged publish — promote from npm Staged Packages UI)
 - **JS / PHP / Python:** `mailboxes` + `mail` resources for Omdaa Mail (`/mailboxes`, `/mail`)
 - **Bulk:** `createCampaign` / `create_campaign` aliases aligned with MCP naming
 - **Python groups:** send/participants/invite helpers aligned with REST groups API

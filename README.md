@@ -11,7 +11,7 @@
 
 ### Package registry status
 
-[![npm omdaa-api-client](https://img.shields.io/npm/v/omdaa-api-client?label=npm%20JS)](https://www.npmjs.com/package/omdaa-api-client)
+[![npm omdaa-api-client](https://img.shields.io/npm/v/@omdaafreeapi/omdaa-api-client?label=npm%20JS)](https://www.npmjs.com/package/@omdaafreeapi/omdaa-api-client)
 [![PyPI omdaa-api-client](https://img.shields.io/pypi/v/omdaa-api-client?label=PyPI)](https://pypi.org/project/omdaa-api-client/)
 [![Packagist omdaa-php](https://img.shields.io/packagist/v/omdaa/omdaa-php?label=Packagist%20PHP)](https://packagist.org/packages/omdaa/omdaa-php)
 [![Packagist omdaa-laravel](https://img.shields.io/packagist/v/omdaa/omdaa-laravel?label=Packagist%20Laravel)](https://packagist.org/packages/omdaa/omdaa-laravel)
@@ -96,7 +96,7 @@ Connect WhatsApp to **Cursor** with one click — send messages, verify numbers,
 
 | Package | Language | Install |
 |---------|----------|---------|
-| [omdaa-js](packages/omdaa-js) | Node.js / TypeScript | `npm install omdaa-api-client` |
+| [omdaa-js](packages/omdaa-js) | Node.js / TypeScript | `npm install @omdaafreeapi/omdaa-api-client` |
 | [omdaa-php](packages/omdaa-php) | PHP 8.1+ | `composer require omdaa/omdaa-php` |
 | [omdaa-python](packages/omdaa-python) | Python 3.9+ | `pip install omdaa-api-client` |
 | [omdaa-go](packages/omdaa-go) | Go 1.21+ | `go get github.com/omdaapi/omdaa-sdk/packages/omdaa-go@v1.1.1` |

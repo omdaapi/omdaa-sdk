@@ -1,5 +1,5 @@
 {
-  "name": "omdaa-api-client",
+  "name": "@omdaafreeapi/omdaa-api-client",
   "version": "1.2.0",
   "description": "Official JavaScript/TypeScript client for Omdaa WhatsApp Business API + Omdaa Mail",
   "main": "dist/index.js",
@@ -47,5 +47,8 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
