@@ -86,7 +86,7 @@ API الإنتاج: `https://omdaa.com/api/v1` · التوثيق: `https://omdaa
 }
 ```
 
-**أدوات MCP v2.0 (43):** تحكم كامل بالحساب — جلسات · رسائل · وارد · webhooks · ملف شخصي/إحصائيات · تكاملات · مفاتيح API. انظر [دليل البلجن](cursor-plugin/omdaa-whatsapp/README.md).
+**أدوات MCP v2.3 (109):** تحكم كامل — جلسات · رسائل/صندوق وارد/AI · مجموعات · حملات · استطلاعات · webhooks · **Omdaa Mail (13)** · تكاملات · geo · ملف/إحصائيات · مفاتيح API. الكتالوج: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · البلجن: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/).
 
 ---
 

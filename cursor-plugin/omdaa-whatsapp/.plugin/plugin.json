@@ -1,7 +1,7 @@
 {
   "name": "omdaa-whatsapp",
-  "version": "2.0.0",
-  "description": "Free forever WhatsApp MCP for Cursor — full account control: sessions, messaging, inbox, webhooks, integrations, profile. Secure Bearer auth. 43 tools.",
+  "version": "2.3.0",
+  "description": "Free forever WhatsApp + Mail MCP for Cursor — 109 tools: sessions, messaging, inbox, groups, bulk, polls, Omdaa Mail, webhooks, integrations. Secure Bearer auth.",
   "author": {
     "name": "Omdaa API",
     "email": "info@omdaa.com",
@@ -11,7 +11,19 @@
   "repository": "https://github.com/omdaapi/omdaa-sdk",
   "license": "MIT",
   "logo": "assets/logo-marketplace-512.png",
-  "keywords": ["whatsapp", "mcp", "omdaa", "cursor", "free", "wassenger", "media", "buttons"],
+  "keywords": [
+    "whatsapp",
+    "mcp",
+    "omdaa",
+    "cursor",
+    "free",
+    "wassenger",
+    "mail",
+    "groups",
+    "bulk",
+    "media",
+    "buttons"
+  ],
   "skills": "./skills/",
   "rules": "./rules/",
   "mcpServers": "./mcp.json"

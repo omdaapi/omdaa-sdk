@@ -20,3 +20,5 @@ wassenger-alternative
 automation
 webhook
 baileys
+omdaa-mail
+whatsapp-mcp

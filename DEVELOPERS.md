@@ -31,16 +31,17 @@ All libraries expose the **same API resources**: messages, sessions, webhooks, t
 
 ## Cursor MCP (WhatsApp in Cursor)
 
-Free HTTP MCP server v2.0 — alternative to paid Wassenger MCP. **Secure Bearer auth** (no API key in URL). Full account control (43 tools).
+Free HTTP MCP server **v2.3** — alternative to paid Wassenger MCP. **Secure Bearer auth** (no API key in URL). Full account control (**109 tools** — WhatsApp + Omdaa Mail + groups/bulk/polls/AI assist).
 
 - **Cursor Directory:** [cursor.directory/plugins/omdaa-api](https://cursor.directory/plugins/omdaa-api) (Rule + MCP + Skill)
 - **Endpoint:** `POST https://omdaa.com/api/v1/mcp` with header `Authorization: Bearer YOUR_API_KEY`
 - **Discovery:** `GET https://omdaa.com/api/v1/mcp/info`
-- **Plugin:** [cursor-plugin/omdaa-whatsapp/](cursor-plugin/omdaa-whatsapp/) (v2.0.0)
+- **Plugin:** [cursor-plugin/omdaa-whatsapp/](cursor-plugin/omdaa-whatsapp/) (**v2.3.0**)
+- **Tool catalog:** [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md)
 - **Docs:** [omdaa.net/guides/mcp-en.html](https://omdaa.net/guides/mcp-en.html)
 - **Landing:** [omdaa.com/mcp](https://omdaa.com/mcp)
 
-**Tools:** sessions (`create_session`, `get_qr`, `list_sessions`, `get_session_status`), messaging (`send_text_message`, `send_media`, `send_buttons`), `check_whatsapp_number`, `get_webhook_config`, `get_health`.
+**Tool areas:** sessions (17) · messaging/inbox/AI (34) · media/buttons/status · polls · groups (7) · bulk (4) · webhooks (7) · Omdaa Mail (13) · integrations · geo · account · API keys.
 
 ---
 

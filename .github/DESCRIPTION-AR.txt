@@ -1,1 +1,1 @@
-SDK رسمي + Cursor MCP لواتساب Omdaa API. مجاني للأبد. Node.js, PHP, Python, Go, Laravel, n8n. بديل Wassenger MCP.
+حزم SDK الرسمية وخادم Cursor MCP لمنصة Omdaa واتساب. مجاني للأبد. MCP v2.3 بعدد 109 أدوات (جلسات، رسائل، مجموعات، حملات، Omdaa Mail، webhooks). Node.js وPHP وPython وGo وLaravel وn8n. بديل Wassenger MCP.

@@ -49,7 +49,9 @@ This repository is the **official developer hub** for Omdaa:
 | Webhooks | Unlimited |
 | Omdaa AI (Groq / OpenRouter) | Unlimited |
 | API keys & dashboard | Free |
-| MCP server for Cursor | Free |
+| MCP server for Cursor (109 tools) | Free |
+| Omdaa Mail via MCP | Free |
+| Groups · bulk · polls · AI assist | Free |
 
 Production API: `https://omdaa.com/api/v1` · Docs: `https://omdaa.net`
 
@@ -86,7 +88,7 @@ Connect WhatsApp to **Cursor** with one click — send messages, verify numbers,
 }
 ```
 
-**MCP v2.0 tools (43):** full account control — sessions lifecycle · messaging · inbox · webhooks · profile/stats · Omdaa AI / n8n / Free API / Geo · API keys (JWT for create/revoke). See [cursor-plugin README](cursor-plugin/omdaa-whatsapp/README.md).
+**MCP v2.3.0 tools (109):** full account control — sessions · messaging/inbox/AI · groups · bulk · polls · webhooks · **Omdaa Mail (13)** · integrations · geo · profile/stats · API keys (JWT for create/revoke). Catalog: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · Plugin: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/).
 
 ---
 

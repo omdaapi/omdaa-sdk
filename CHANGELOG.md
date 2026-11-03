@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-11-03
+
+### Added
+- **Cursor MCP v2.3.0 — 109 tools** aligned with production (`mcp: 2.3.0`):
+  - Sessions (17): restart, presence, proxy, cache clear, QR limit reset, diagnostics, …
+  - Messaging / inbox / AI (34): schedule, templates, labels, archive/pin/block, `summarize_chat`, `suggest_reply`, interactive templates, …
+  - Media / buttons / status / polls
+  - Groups (7) · Bulk campaigns (4) · Webhooks (+ `replay_webhook_delivery`)
+  - **Omdaa Mail (13)** mailbox lifecycle + send/list/read
+  - Integrations · Geo · Account · API keys (JWT for mutations)
+- Full machine-readable catalog: [`docs/MCP-TOOLS.md`](docs/MCP-TOOLS.md)
+
+### Changed
+- Cursor plugin / marketplace manifests bumped to **2.3.0**
+- README · DEVELOPERS (EN/AR) · plugin rule & skill updated for the 109-tool surface
+- Documents prior interim **v2.1 / 56 tools** (Mail) as superseded by v2.3
+
 ## [2.0.0] - 2026-07-11
 
 ### Added
