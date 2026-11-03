@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "omdaa-api-client"
-version = "1.1.1"
-description = "Official Python client for Omdaa WhatsApp Business API"
+version = "1.2.0"
+description = "Official Python client for Omdaa WhatsApp Business API + Omdaa Mail"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
 authors = [{ name = "Omdaa" }]
-keywords = ["omdaa", "whatsapp", "api", "client", "sdk"]
+keywords = ["omdaa", "whatsapp", "mail", "api", "client", "sdk", "bulk", "groups"]
 dependencies = [
     "requests>=2.28.0",
 ]

@@ -40,6 +40,8 @@ import { CallsResource } from './resources/calls';
 import { AuthResource } from './resources/auth';
 import { UsersResource } from './resources/users';
 import { EmailResource } from './resources/email';
+import { MailboxesResource } from './resources/mailboxes';
+import { MailResource } from './resources/mail';
 import { AiResource } from './resources/ai';
 import type { OmdaaClientOptions } from './types';
 
@@ -96,6 +98,10 @@ export class OmdaaClient extends BaseOmdaaClient {
   public readonly auth: AuthResource;
   public readonly users: UsersResource;
   public readonly email: EmailResource;
+  /** Omdaa Mail mailboxes (/mailboxes) — JWT */
+  public readonly mailboxes: MailboxesResource;
+  /** Omdaa Mail messages (/mail) — JWT */
+  public readonly mail: MailResource;
   public readonly ai: AiResource;
 
   constructor(options: OmdaaClientOptions) {
@@ -136,6 +142,8 @@ export class OmdaaClient extends BaseOmdaaClient {
     this.auth = new AuthResource(this);
     this.users = new UsersResource(this);
     this.email = new EmailResource(this);
+    this.mailboxes = new MailboxesResource(this);
+    this.mail = new MailResource(this);
     this.ai = new AiResource(this);
   }
 }

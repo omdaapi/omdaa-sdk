@@ -35,6 +35,8 @@ from omdaa.resources.resources import (
     AuthResource,
     UsersResource,
     EmailResource,
+    MailboxesResource,
+    MailResource,
     AiResource,
 )
 
@@ -75,5 +77,7 @@ __all__ = [
     "AuthResource",
     "UsersResource",
     "EmailResource",
+    "MailboxesResource",
+    "MailResource",
     "AiResource",
 ]

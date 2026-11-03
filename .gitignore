@@ -34,3 +34,6 @@ coverage/
 
 # Local instructions only (do not publish)
 PUSH-TO-GITHUB.txt
+
+.npmrc
+**/.npmrc

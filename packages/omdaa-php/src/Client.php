@@ -69,6 +69,11 @@ final class Client
         return $this->request('PUT', $path, $body);
     }
 
+    public function patch(string $path, array $body = []): array
+    {
+        return $this->request('PATCH', $path, $body);
+    }
+
     public function delete(string $path, array $body = []): array
     {
         return $this->request('DELETE', $path, $body);

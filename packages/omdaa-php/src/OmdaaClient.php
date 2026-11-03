@@ -18,6 +18,8 @@ use Omdaa\Api\Resource\ChatsResource;
 use Omdaa\Api\Resource\ContactsResource;
 use Omdaa\Api\Resource\DashboardResource;
 use Omdaa\Api\Resource\EmailResource;
+use Omdaa\Api\Resource\MailboxesResource;
+use Omdaa\Api\Resource\MailResource;
 use Omdaa\Api\Resource\GroupsResource;
 use Omdaa\Api\Resource\IntegrationsResource;
 use Omdaa\Api\Resource\InteractiveResource;
@@ -229,6 +231,18 @@ final class OmdaaClient
     public function email(): EmailResource
     {
         return new EmailResource($this->client);
+    }
+
+    /** Omdaa Mail mailboxes (/mailboxes) — JWT */
+    public function mailboxes(): MailboxesResource
+    {
+        return new MailboxesResource($this->client);
+    }
+
+    /** Omdaa Mail messages (/mail) — JWT */
+    public function mail(): MailResource
+    {
+        return new MailResource($this->client);
     }
 
     public function ai(): AiResource

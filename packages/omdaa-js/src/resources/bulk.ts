@@ -12,6 +12,11 @@ export class BulkResource {
     return this.client.post('/bulk', body);
   }
 
+  /** Alias matching MCP `create_bulk_campaign` naming */
+  async createCampaign(body: Record<string, unknown>) {
+    return this.createJob(body);
+  }
+
   async getJobStatus(bulkJobId: string) {
     return this.client.get(`/bulk/${encodeURIComponent(bulkJobId)}/status`);
   }

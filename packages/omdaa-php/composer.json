@@ -1,6 +1,6 @@
 {
   "name": "omdaa/omdaa-php",
-  "description": "Official PHP client for Omdaa WhatsApp Business API",
+  "description": "Official PHP client for Omdaa WhatsApp Business API + Omdaa Mail",
   "type": "library",
   "license": "Apache-2.0",
   "authors": [
@@ -33,11 +33,14 @@
   "keywords": [
     "omdaa",
     "whatsapp",
+    "mail",
     "api",
     "client",
-    "sdk"
+    "sdk",
+    "bulk",
+    "groups"
   ],
-  "version": "1.1.1",
+  "version": "1.2.0",
   "homepage": "https://omdaa.com",
   "support": {
     "issues": "https://github.com/omdaapi/omdaa-sdk/issues",

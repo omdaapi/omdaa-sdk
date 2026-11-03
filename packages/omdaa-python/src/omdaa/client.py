@@ -58,6 +58,9 @@ class Client:
     def put(self, path: str, body: Optional[dict] = None) -> dict:
         return self.request("PUT", path, body=body or {})
 
+    def patch(self, path: str, body: Optional[dict] = None) -> dict:
+        return self.request("PATCH", path, body=body or {})
+
     def delete(self, path: str, body: Optional[dict] = None) -> dict:
         return self.request("DELETE", path, body=body)
 
@@ -104,6 +107,8 @@ class OmdaaClient:
             AuthResource,
             UsersResource,
             EmailResource,
+            MailboxesResource,
+            MailResource,
             AiResource,
         )
         self.messages = MessagesResource(self)
@@ -142,6 +147,8 @@ class OmdaaClient:
         self.auth = AuthResource(self)
         self.users = UsersResource(self)
         self.email = EmailResource(self)
+        self.mailboxes = MailboxesResource(self)
+        self.mail = MailResource(self)
         self.ai = AiResource(self)
 
     def get(self, path: str, params: Optional[dict] = None) -> dict:
@@ -152,6 +159,9 @@ class OmdaaClient:
 
     def put(self, path: str, body: Optional[dict] = None) -> dict:
         return self._client.put(path, body=body)
+
+    def patch(self, path: str, body: Optional[dict] = None) -> dict:
+        return self._client.patch(path, body=body)
 
     def delete(self, path: str, body: Optional[dict] = None) -> dict:
         return self._client.delete(path, body=body)

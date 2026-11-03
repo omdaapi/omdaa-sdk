@@ -212,6 +212,22 @@ class BulkResource:
     def create(self, body):
         return self._client.post("/bulk", body)
 
+    def create_job(self, body):
+        return self.create(body)
+
+    def create_campaign(self, body):
+        """Alias matching MCP create_bulk_campaign."""
+        return self.create(body)
+
+    def get_job_status(self, bulk_job_id):
+        return self._client.get(f"/bulk/{quote(bulk_job_id)}/status")
+
+    def pause(self, bulk_job_id):
+        return self._client.post(f"/bulk/{quote(bulk_job_id)}/pause", {})
+
+    def resume(self, bulk_job_id):
+        return self._client.post(f"/bulk/{quote(bulk_job_id)}/resume", {})
+
     def cancel(self, bulk_id):
         return self._client.delete(f"/bulk/{quote(bulk_id)}")
 
@@ -243,11 +259,26 @@ class GroupsResource:
     def list(self, params=None):
         return self._client.get("/groups", params=params)
 
-    def get(self, group_id):
-        return self._client.get(f"/groups/{quote(group_id)}")
+    def get(self, group_id, params=None):
+        return self._client.get(f"/groups/{quote(group_id)}", params=params)
+
+    def get_details(self, group_id, params=None):
+        return self.get(group_id, params=params)
 
     def create(self, body):
-        return self._client.post("/groups", body)
+        return self._client.post("/groups/create", body)
+
+    def send_message(self, group_id, body):
+        return self._client.post(f"/groups/{quote(group_id)}/send", body)
+
+    def add_participants(self, group_id, body):
+        return self._client.post(f"/groups/{quote(group_id)}/participants/add", body)
+
+    def remove_participants(self, group_id, body):
+        return self._client.post(f"/groups/{quote(group_id)}/participants/remove", body)
+
+    def get_invite_link(self, group_id, params=None):
+        return self._client.get(f"/groups/{quote(group_id)}/invite-link", params=params)
 
     def update(self, group_id, body):
         return self._client.put(f"/groups/{quote(group_id)}", body)
@@ -604,6 +635,65 @@ class EmailResource:
 
     def get_settings(self):
         return self._client.get("/email/settings")
+
+    def get_status(self):
+        return self._client.get("/email/status")
+
+
+class MailboxesResource:
+    """Omdaa Mail mailbox lifecycle (/mailboxes). JWT required."""
+
+    def __init__(self, client):
+        self._client = client
+
+    def list(self, params=None):
+        return self._client.get("/mailboxes", params=params)
+
+    def check_availability(self, params):
+        return self._client.get("/mailboxes/check-availability", params=params)
+
+    def create(self, body):
+        return self._client.post("/mailboxes", body)
+
+    def update(self, mailbox_id, body):
+        return self._client.patch(f"/mailboxes/{quote(mailbox_id)}", body)
+
+    def update_password(self, mailbox_id, body):
+        return self._client.patch(f"/mailboxes/{quote(mailbox_id)}/password", body)
+
+    def remove(self, mailbox_id):
+        return self._client.delete(f"/mailboxes/{quote(mailbox_id)}")
+
+    def get_credentials(self, mailbox_id):
+        return self._client.get(f"/mailboxes/{quote(mailbox_id)}/credentials")
+
+    def create_app_password(self, mailbox_id, body=None):
+        return self._client.post(f"/mailboxes/{quote(mailbox_id)}/app-password", body or {})
+
+
+class MailResource:
+    """Omdaa Mail messages (/mail). JWT required."""
+
+    def __init__(self, client):
+        self._client = client
+
+    def list_folders(self, params=None):
+        return self._client.get("/mail/folders", params=params)
+
+    def list_messages(self, params=None):
+        return self._client.get("/mail/messages", params=params)
+
+    def get_message(self, uid, params=None):
+        return self._client.get(f"/mail/messages/{quote(str(uid))}", params=params)
+
+    def mark_seen(self, uid, body=None):
+        return self._client.patch(f"/mail/messages/{quote(str(uid))}/seen", body or {})
+
+    def delete_message(self, uid):
+        return self._client.delete(f"/mail/messages/{quote(str(uid))}")
+
+    def send(self, body):
+        return self._client.post("/mail/send", body)
 
 
 class AiResource:
