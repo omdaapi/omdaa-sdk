@@ -194,6 +194,19 @@ More examples: [examples/](examples/) · Arabic quick start: [docs/QUICKSTART-AR
 
 ---
 
+## Developer tools (GitHub)
+
+Open-source utilities for MCP publishers and WhatsApp developers — **[tools/](./tools/)**:
+
+| Tool | Command |
+|------|---------|
+| MCP Doctor | `npx omdaa-mcp-doctor audit https://omdaa.com/api/v1/mcp` |
+| LobeHub Kit | `npx omdaa-lobehub-kit check --dir . --url https://omdaa.com/api/v1/mcp` |
+| HTTP MCP Starter | `cd tools/http-mcp-starter && npm start` |
+| WhatsApp Dev CLI | `npx omdaa-wa health` |
+
+All tool tests: `bash tools/run-all-tests.sh` or `make test-tools`
+
 ## Development
 
 ```bash
@@ -211,6 +224,7 @@ JS coverage: `cd packages/omdaa-js && npm run test:coverage`
 ```
 omdaa-sdk/
 ├── packages/           # Official SDKs (5 languages)
+├── tools/              # MCP Doctor, LobeHub kit, HTTP starter, WhatsApp CLI
 ├── cursor-plugin/      # Cursor MCP WhatsApp plugin
 ├── examples/           # Runnable send-message samples
 ├── docs/               # Quick-start guides (AR / EN)

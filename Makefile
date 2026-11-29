@@ -1,7 +1,10 @@
 # Omdaa SDK - Run tests and build from repo root
 # Usage: make test | make test-js | make test-php | make test-python | make test-go | make build
 
-.PHONY: test test-js test-php test-python test-go build install
+.PHONY: test test-js test-php test-python test-go build install test-tools
+
+test-tools:
+	@bash tools/run-all-tests.sh
 
 test: test-js test-php test-python test-go
 	@echo ""

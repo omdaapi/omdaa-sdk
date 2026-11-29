@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+
+run_pkg() {
+  local dir="$1"
+  echo "━━━ $dir ━━━"
+  cd "$ROOT/$dir"
+  rm -rf node_modules package-lock.json 2>/dev/null || true
+  npm install --legacy-peer-deps --silent 2>&1 | tail -3
+  if grep -q '"build"' package.json; then npm run build; fi
+  npm test
+}
+
+run_pkg mcp-audit-core
+# audit-core must be built before sibling file: deps resolve
+(cd "$ROOT/mcp-audit-core" && npm run build)
+run_pkg mcp-doctor
+run_pkg lobehub-listing-kit
+run_pkg http-mcp-starter
+run_pkg whatsapp-dev-cli
+echo "✅ All developer tools tests passed"

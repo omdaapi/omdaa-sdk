@@ -1,0 +1,12 @@
+{
+  "identifier": "your-org-your-mcp",
+  "name": "Your MCP Server",
+  "version": "1.0.0",
+  "description": "One-line description for LobeHub",
+  "cloudEndpoint": "https://your-host.example.com/mcp",
+  "homepage": "https://your-host.example.com",
+  "author": "Your Name",
+  "authorUrl": "https://github.com/your-org",
+  "category": "developer",
+  "tags": ["mcp", "api"]
+}

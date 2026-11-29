@@ -1,0 +1,22 @@
+{
+  "name": "@omdaa/lobehub-listing-kit",
+  "version": "1.0.0",
+  "description": "Check README badge, lhm.plugin.json, and MCP endpoint before LobeHub publish",
+  "type": "module",
+  "bin": {
+    "omdaa-lobehub-kit": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsup src/cli.ts --format esm",
+    "test": "vitest run"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@omdaa/mcp-audit-core": "file:../mcp-audit-core"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^4.0.0"
+  }
+}

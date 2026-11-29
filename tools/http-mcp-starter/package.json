@@ -1,0 +1,26 @@
+{
+  "name": "@omdaa/http-mcp-starter",
+  "version": "1.0.0",
+  "description": "Minimal Streamable HTTP MCP reference — public discovery, protected tools/call",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsup src/server.ts --format esm",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "test": "vitest run"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@omdaa/mcp-audit-core": "file:../mcp-audit-core"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
