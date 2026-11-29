@@ -17,6 +17,7 @@
 [![Packagist omdaa-php](https://img.shields.io/packagist/v/omdaa/omdaa-php?label=Packagist%20PHP)](https://packagist.org/packages/omdaa/omdaa-php)
 [![Packagist omdaa-laravel](https://img.shields.io/packagist/v/omdaa/omdaa-laravel?label=Packagist%20Laravel)](https://packagist.org/packages/omdaa/omdaa-laravel)
 [![npm n8n node](https://img.shields.io/npm/v/@omdaapi/n8n-nodes-whatsapp-omdaa?label=npm%20n8n)](https://www.npmjs.com/package/@omdaapi/n8n-nodes-whatsapp-omdaa)
+[![npm MCP Doctor](https://img.shields.io/npm/v/@oomdaa/mcp-doctor?label=npm%20%40oomdaa)](https://www.npmjs.com/org/oomdaa)
 [![Go module](https://img.shields.io/github/v/tag/omdaapi/omdaa-sdk?label=Go&filter=packages/omdaa-go/*)](https://github.com/omdaapi/omdaa-sdk/tree/main/packages/omdaa-go)
 
 **العربية:** [README.ar.md](README.ar.md) · [docs/QUICKSTART-AR.md](docs/QUICKSTART-AR.md)
@@ -194,23 +195,25 @@ More examples: [examples/](examples/) · Arabic quick start: [docs/QUICKSTART-AR
 
 ---
 
-## Developer tools (GitHub)
+## Developer tools
 
-Open-source utilities for MCP publishers and WhatsApp developers — **[tools/](./tools/)**:
+Open-source CLIs for MCP, WhatsApp, campaigns, and mail — source in **[tools/](./tools/)**, published on npm under org **[`@oomdaa`](https://www.npmjs.com/org/oomdaa)** (install with `npx`, no global install required).
 
-| Tool | Command |
-|------|---------|
-| MCP Doctor | `npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp` |
-| LobeHub Kit | `npx omdaa-lobehub-kit check --dir . --url https://omdaa.com/api/v1/mcp` |
-| HTTP MCP Starter | `cd tools/http-mcp-starter && npm start` |
-| WhatsApp Dev CLI | `npx @oomdaa/whatsapp-dev-cli health` |
-| Bulk dry-run | `npx @oomdaa/bulk-dry-run --csv list.csv --message "Hi"` |
-| Template linter | `npx @oomdaa/template-linter tpl.json` |
-| API key auditor | `OMDAA_API_KEY=… npx @oomdaa/api-key-auditor` |
-| Geo links | `OMDAA_API_KEY=… npx @oomdaa/geo-link-cli list` |
-| Mail (Contabo) | `npx @oomdaa/mail-dev-cli test-reachability` |
+| Tool | npm package | Command |
+|------|-------------|---------|
+| MCP Doctor | [`@oomdaa/mcp-doctor`](https://www.npmjs.com/package/@oomdaa/mcp-doctor) | `npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp` |
+| WhatsApp Dev CLI | [`@oomdaa/whatsapp-dev-cli`](https://www.npmjs.com/package/@oomdaa/whatsapp-dev-cli) | `npx @oomdaa/whatsapp-dev-cli health` |
+| Bulk dry-run | [`@oomdaa/bulk-dry-run`](https://www.npmjs.com/package/@oomdaa/bulk-dry-run) | `npx @oomdaa/bulk-dry-run --csv list.csv --message "Hi {{name}}" --vars name=Team` |
+| Template linter | [`@oomdaa/template-linter`](https://www.npmjs.com/package/@oomdaa/template-linter) | `npx @oomdaa/template-linter template.json` |
+| API key auditor | [`@oomdaa/api-key-auditor`](https://www.npmjs.com/package/@oomdaa/api-key-auditor) | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/api-key-auditor` |
+| Geo link CLI | [`@oomdaa/geo-link-cli`](https://www.npmjs.com/package/@oomdaa/geo-link-cli) | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/geo-link-cli list` |
+| Mail dev CLI | [`@oomdaa/mail-dev-cli`](https://www.npmjs.com/package/@oomdaa/mail-dev-cli) | `npx @oomdaa/mail-dev-cli test-reachability` |
+| LobeHub Kit | *(monorepo only, not on npm yet)* | `npx omdaa-lobehub-kit check --dir . --url https://omdaa.com/api/v1/mcp` |
+| HTTP MCP Starter | *(reference server)* | `cd tools/http-mcp-starter && npm start` |
 
-All tool tests: `bash tools/run-all-tests.sh` or `make test-tools`
+**Mail:** Omdaa Mail runs on **Contabo** (`mail.omdaa.com`), not Hostinger.
+
+Tests: `make test-tools` or `bash tools/run-all-tests.sh` · Publish (maintainers, `omdaa-main`): `bash scripts/publish-tools-npm.sh new|all`.
 
 ## Development
 
@@ -229,7 +232,7 @@ JS coverage: `cd packages/omdaa-js && npm run test:coverage`
 ```
 omdaa-sdk/
 ├── packages/           # Official SDKs (5 languages)
-├── tools/              # MCP Doctor, LobeHub kit, HTTP starter, WhatsApp CLI
+├── tools/              # @oomdaa CLIs (MCP Doctor, bulk dry-run, mail-dev, …)
 ├── cursor-plugin/      # Cursor MCP WhatsApp plugin
 ├── examples/           # Runnable send-message samples
 ├── docs/               # Quick-start guides (AR / EN)

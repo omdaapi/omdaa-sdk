@@ -1,4 +1,6 @@
-# WhatsApp Dev CLI (`omdaa-wa`)
+# WhatsApp Dev CLI (`@oomdaa/whatsapp-dev-cli`)
+
+Bin: `omdaa-wa` · npm: https://www.npmjs.com/package/@oomdaa/whatsapp-dev-cli
 
 ```bash
 npx @oomdaa/whatsapp-dev-cli health

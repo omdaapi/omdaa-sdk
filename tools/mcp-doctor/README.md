@@ -2,8 +2,9 @@
 
 Audit any **Streamable HTTP** MCP endpoint before LobeHub publish.
 
+npm: https://www.npmjs.com/package/@oomdaa/mcp-doctor
+
 ```bash
-npm install -g @oomdaa/mcp-doctor
 npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp
 npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp --api-key "$OMDAA_API_KEY" --json
 ```

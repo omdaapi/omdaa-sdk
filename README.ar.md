@@ -184,11 +184,32 @@ result = client.messages.send_text({
 
 ---
 
+## أدوات المطورين (npm `@oomdaa`)
+
+CLI مفتوحة المصدر لـ MCP وواتساب والحملات والبريد — الكود في **[tools/](./tools/)**، والنشر على منظمة npm **[`@oomdaa`](https://www.npmjs.com/org/oomdaa)**.
+
+| الأداة | الحزمة | الأمر |
+|--------|--------|--------|
+| MCP Doctor | `@oomdaa/mcp-doctor` | `npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp` |
+| WhatsApp Dev CLI | `@oomdaa/whatsapp-dev-cli` | `npx @oomdaa/whatsapp-dev-cli health` |
+| معاينة حملة (بدون إرسال) | `@oomdaa/bulk-dry-run` | `npx @oomdaa/bulk-dry-run --csv list.csv --message "مرحباً"` |
+| فحص القوالب | `@oomdaa/template-linter` | `npx @oomdaa/template-linter tpl.json` |
+| فحص صلاحيات المفتاح | `@oomdaa/api-key-auditor` | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/api-key-auditor` |
+| روابط Geo | `@oomdaa/geo-link-cli` | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/geo-link-cli list` |
+| البريد (Contabo) | `@oomdaa/mail-dev-cli` | `npx @oomdaa/mail-dev-cli test-reachability` |
+
+البريد الإنتاجي: **`mail.omdaa.com`** على Contabo (ليس Hostinger).
+
+الاختبارات: `make test-tools` · التفاصيل: [README.md](README.md#developer-tools) · [tools/README.md](tools/README.md)
+
+---
+
 ## التطوير
 
 ```bash
 make install   # تثبيت تبعيات جميع الحزم
 make test      # JS + PHP + Python + Go
+make test-tools # أدوات tools/
 ```
 
 ---
@@ -198,6 +219,7 @@ make test      # JS + PHP + Python + Go
 ```
 omdaa-sdk/
 ├── packages/           # SDK رسمي (5 لغات)
+├── tools/              # CLI منشورة على @oomdaa
 ├── cursor-plugin/      # إضافة Cursor MCP واتساب
 ├── examples/           # أمثلة send-message
 ├── docs/               # بدء سريع (عربي / إنجليزي)
