@@ -1,0 +1,20 @@
+{
+  "name": "@oomdaa/api-key-auditor",
+  "version": "1.0.0",
+  "description": "Probe Omdaa API key scopes via MCP — permission matrix for docs",
+  "type": "module",
+  "bin": { "omdaa-key-audit": "dist/cli.js" },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsup src/cli.ts --format esm",
+    "test": "vitest run"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": { "access": "public" },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^4.0.0"
+  },
+  "engines": { "node": ">=18" }
+}

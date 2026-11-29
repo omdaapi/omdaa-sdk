@@ -30,4 +30,9 @@ run_pkg_with_local_audit mcp-doctor
 run_pkg lobehub-listing-kit
 run_pkg http-mcp-starter
 run_pkg whatsapp-dev-cli
+run_pkg bulk-dry-run
+run_pkg template-linter
+run_pkg api-key-auditor
+run_pkg geo-link-cli
+run_pkg mail-dev-cli
 echo "✅ All developer tools tests passed"

@@ -8,6 +8,11 @@ Open-source utilities for **MCP publishers**, **LobeHub listings**, and **WhatsA
 | [LobeHub Listing Kit](./lobehub-listing-kit/) | `@omdaa/lobehub-listing-kit` | Check README badge, `lhm.plugin.json`, and MCP readiness before publish |
 | [HTTP MCP Starter](./http-mcp-starter/) | `@omdaa/http-mcp-starter` | Minimal reference MCP server (public discovery + protected `tools/call`) |
 | [WhatsApp Dev CLI](./whatsapp-dev-cli/) | `@oomdaa/whatsapp-dev-cli` | Health, MCP info, and number checks against `omdaa.com` |
+| [Bulk dry-run](./bulk-dry-run/) | `@oomdaa/bulk-dry-run` | CSV recipients → timing estimate, preview, optional WA checks |
+| [Template linter](./template-linter/) | `@oomdaa/template-linter` | Buttons, lists, `{{vars}}`, length limits |
+| [API key auditor](./api-key-auditor/) | `@oomdaa/api-key-auditor` | MCP probe matrix for API key scopes |
+| [Geo link CLI](./geo-link-cli/) | `@oomdaa/geo-link-cli` | List / create / delete geo links |
+| [Mail dev CLI](./mail-dev-cli/) | `@oomdaa/mail-dev-cli` | IMAP/SMTP checks for **mail.omdaa.com** (Contabo) |
 
 ## Quick start
 

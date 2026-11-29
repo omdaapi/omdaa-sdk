@@ -204,6 +204,11 @@ Open-source utilities for MCP publishers and WhatsApp developers — **[tools/](
 | LobeHub Kit | `npx omdaa-lobehub-kit check --dir . --url https://omdaa.com/api/v1/mcp` |
 | HTTP MCP Starter | `cd tools/http-mcp-starter && npm start` |
 | WhatsApp Dev CLI | `npx @oomdaa/whatsapp-dev-cli health` |
+| Bulk dry-run | `npx @oomdaa/bulk-dry-run --csv list.csv --message "Hi"` |
+| Template linter | `npx @oomdaa/template-linter tpl.json` |
+| API key auditor | `OMDAA_API_KEY=… npx @oomdaa/api-key-auditor` |
+| Geo links | `OMDAA_API_KEY=… npx @oomdaa/geo-link-cli list` |
+| Mail (Contabo) | `npx @oomdaa/mail-dev-cli test-reachability` |
 
 All tool tests: `bash tools/run-all-tests.sh` or `make test-tools`
 

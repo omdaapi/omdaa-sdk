@@ -1,0 +1,23 @@
+{
+  "name": "@oomdaa/mail-dev-cli",
+  "version": "1.0.0",
+  "description": "Test IMAP/SMTP against Omdaa Mail on Contabo (mail.omdaa.com)",
+  "type": "module",
+  "bin": { "omdaa-mail-dev": "dist/cli.js" },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsup src/cli.ts --format esm",
+    "test": "vitest run"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": { "access": "public" },
+  "dependencies": {
+    "imapflow": "^1.0.164"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^4.0.0"
+  },
+  "engines": { "node": ">=18" }
+}
