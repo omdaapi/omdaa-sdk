@@ -197,7 +197,7 @@ More examples: [examples/](examples/) · Arabic quick start: [docs/QUICKSTART-AR
 
 ## Developer tools
 
-Open-source CLIs for MCP, WhatsApp, campaigns, and mail — source in **[tools/](./tools/)**, published on npm under org **[`@oomdaa`](https://www.npmjs.com/org/oomdaa)** (install with `npx`, no global install required).
+Open-source CLIs for MCP, WhatsApp, campaigns, and mail — source in **[tools/](./tools/)**, published on npm under org **[`@oomdaa`](https://www.npmjs.com/org/oomdaa)** (**10 packages** — use `npx`, no global install required).
 
 | Tool | npm package | Command |
 |------|-------------|---------|
@@ -213,7 +213,7 @@ Open-source CLIs for MCP, WhatsApp, campaigns, and mail — source in **[tools/]
 
 **Mail:** Omdaa Mail runs on **Contabo** (`mail.omdaa.com`), not Hostinger.
 
-Tests: `make test-tools` or `bash tools/run-all-tests.sh` · Publish (maintainers, `omdaa-main`): `bash scripts/publish-tools-npm.sh new|all`.
+Tests: `make test-tools` or `bash tools/run-all-tests.sh` · Publish (maintainers, `omdaa-main`): `bash scripts/publish-tools-npm.sh new|extra|all` · Full reference: [tools/README.md](tools/README.md)
 
 ## Development
 
@@ -232,7 +232,7 @@ JS coverage: `cd packages/omdaa-js && npm run test:coverage`
 ```
 omdaa-sdk/
 ├── packages/           # Official SDKs (5 languages)
-├── tools/              # @oomdaa CLIs (MCP Doctor, bulk dry-run, mail-dev, …)
+├── tools/              # 10 @oomdaa CLIs (mcp-doctor … mail-dev, lobehub-kit, http-mcp-starter)
 ├── cursor-plugin/      # Cursor MCP WhatsApp plugin
 ├── examples/           # Runnable send-message samples
 ├── docs/               # Quick-start guides (AR / EN)

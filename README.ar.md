@@ -17,6 +17,7 @@
 [![Packagist omdaa-php](https://img.shields.io/packagist/v/omdaa/omdaa-php?label=Packagist%20PHP)](https://packagist.org/packages/omdaa/omdaa-php)
 [![Packagist omdaa-laravel](https://img.shields.io/packagist/v/omdaa/omdaa-laravel?label=Packagist%20Laravel)](https://packagist.org/packages/omdaa/omdaa-laravel)
 [![npm n8n](https://img.shields.io/npm/v/@omdaapi/n8n-nodes-whatsapp-omdaa?label=npm%20n8n)](https://www.npmjs.com/package/@omdaapi/n8n-nodes-whatsapp-omdaa)
+[![npm أدوات @oomdaa](https://img.shields.io/npm/v/@oomdaa/mcp-doctor?label=npm%20%40oomdaa)](https://www.npmjs.com/org/oomdaa)
 [![Go module](https://img.shields.io/github/v/tag/omdaapi/omdaa-sdk?label=Go&filter=packages/omdaa-go/*)](https://github.com/omdaapi/omdaa-sdk/tree/main/packages/omdaa-go)
 
 **English:** [README.md](README.md) · [docs/QUICKSTART-EN.md](docs/QUICKSTART-EN.md)
@@ -186,21 +187,23 @@ result = client.messages.send_text({
 
 ## أدوات المطورين (npm `@oomdaa`)
 
-CLI مفتوحة المصدر لـ MCP وواتساب والحملات والبريد — الكود في **[tools/](./tools/)**، والنشر على منظمة npm **[`@oomdaa`](https://www.npmjs.com/org/oomdaa)**.
+CLI مفتوحة المصدر لـ MCP وواتساب والحملات والبريد — الكود في **[tools/](./tools/)**، والنشر على منظمة npm **[`@oomdaa`](https://www.npmjs.com/org/oomdaa)** (10 حزم — شغّل بـ `npx` بدون تثبيت عام).
 
-| الأداة | الحزمة | الأمر |
-|--------|--------|--------|
-| MCP Doctor | `@oomdaa/mcp-doctor` | `npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp` |
-| WhatsApp Dev CLI | `@oomdaa/whatsapp-dev-cli` | `npx @oomdaa/whatsapp-dev-cli health` |
-| معاينة حملة (بدون إرسال) | `@oomdaa/bulk-dry-run` | `npx @oomdaa/bulk-dry-run --csv list.csv --message "مرحباً"` |
-| فحص القوالب | `@oomdaa/template-linter` | `npx @oomdaa/template-linter tpl.json` |
-| فحص صلاحيات المفتاح | `@oomdaa/api-key-auditor` | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/api-key-auditor` |
-| روابط Geo | `@oomdaa/geo-link-cli` | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/geo-link-cli list` |
-| البريد (Contabo) | `@oomdaa/mail-dev-cli` | `npx @oomdaa/mail-dev-cli test-reachability` |
+| الأداة | الحزمة على npm | الأمر |
+|--------|----------------|--------|
+| MCP Doctor | [`@oomdaa/mcp-doctor`](https://www.npmjs.com/package/@oomdaa/mcp-doctor) | `npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp` |
+| WhatsApp Dev CLI | [`@oomdaa/whatsapp-dev-cli`](https://www.npmjs.com/package/@oomdaa/whatsapp-dev-cli) | `npx @oomdaa/whatsapp-dev-cli health` |
+| معاينة حملة (بدون إرسال) | [`@oomdaa/bulk-dry-run`](https://www.npmjs.com/package/@oomdaa/bulk-dry-run) | `npx @oomdaa/bulk-dry-run --csv list.csv --message "مرحباً {{name}}" --vars name=فريق` |
+| فحص القوالب | [`@oomdaa/template-linter`](https://www.npmjs.com/package/@oomdaa/template-linter) | `npx @oomdaa/template-linter tpl.json` |
+| فحص صلاحيات المفتاح | [`@oomdaa/api-key-auditor`](https://www.npmjs.com/package/@oomdaa/api-key-auditor) | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/api-key-auditor` |
+| روابط Geo | [`@oomdaa/geo-link-cli`](https://www.npmjs.com/package/@oomdaa/geo-link-cli) | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/geo-link-cli list` |
+| البريد (Contabo) | [`@oomdaa/mail-dev-cli`](https://www.npmjs.com/package/@oomdaa/mail-dev-cli) | `npx @oomdaa/mail-dev-cli test-reachability` |
+| LobeHub Listing Kit | [`@oomdaa/lobehub-listing-kit`](https://www.npmjs.com/package/@oomdaa/lobehub-listing-kit) | `npx @oomdaa/lobehub-listing-kit check --dir . --url https://omdaa.com/api/v1/mcp` |
+| HTTP MCP Starter | [`@oomdaa/http-mcp-starter`](https://www.npmjs.com/package/@oomdaa/http-mcp-starter) | `npx @oomdaa/http-mcp-starter` |
 
 البريد الإنتاجي: **`mail.omdaa.com`** على Contabo (ليس Hostinger).
 
-الاختبارات: `make test-tools` · التفاصيل: [README.md](README.md#developer-tools) · [tools/README.md](tools/README.md)
+الاختبارات: `make test-tools` أو `bash tools/run-all-tests.sh` · النشر (maintainers من `omdaa-main`): `bash scripts/publish-tools-npm.sh new|extra|all` · التفاصيل: [tools/README.md](tools/README.md)
 
 ---
 
@@ -219,7 +222,7 @@ make test-tools # أدوات tools/
 ```
 omdaa-sdk/
 ├── packages/           # SDK رسمي (5 لغات)
-├── tools/              # CLI منشورة على @oomdaa
+├── tools/              # 10 حزم CLI منشورة على @oomdaa
 ├── cursor-plugin/      # إضافة Cursor MCP واتساب
 ├── examples/           # أمثلة send-message
 ├── docs/               # بدء سريع (عربي / إنجليزي)

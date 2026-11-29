@@ -109,6 +109,26 @@ client.Messages.SendText(map[string]interface{}{
 
 ---
 
+## Developer CLIs (`@oomdaa`)
+
+**10 packages** on npm org [`@oomdaa`](https://www.npmjs.com/org/oomdaa) — MCP audits, WhatsApp dev checks, bulk dry-run, templates, API-key probes, geo links, Contabo mail reachability, LobeHub listing checks, and a reference HTTP MCP server.
+
+| Area | Package | Quick command |
+|------|---------|----------------|
+| MCP audit | `@oomdaa/mcp-doctor` | `npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp` |
+| WhatsApp API | `@oomdaa/whatsapp-dev-cli` | `npx @oomdaa/whatsapp-dev-cli health` |
+| Campaigns | `@oomdaa/bulk-dry-run` | `npx @oomdaa/bulk-dry-run --csv phones.csv --message "Hi"` |
+| Templates | `@oomdaa/template-linter` | `npx @oomdaa/template-linter msg.json` |
+| Auth / scopes | `@oomdaa/api-key-auditor` | `OMDAA_API_KEY=… npx @oomdaa/api-key-auditor` |
+| Geo links | `@oomdaa/geo-link-cli` | `OMDAA_API_KEY=… npx @oomdaa/geo-link-cli list` |
+| Mail (Contabo) | `@oomdaa/mail-dev-cli` | `npx @oomdaa/mail-dev-cli test-reachability` |
+| LobeHub publish | `@oomdaa/lobehub-listing-kit` | `npx @oomdaa/lobehub-listing-kit check --dir .` |
+| MCP reference | `@oomdaa/http-mcp-starter` | `npx @oomdaa/http-mcp-starter` |
+
+Catalog, tests, publish: **[tools/README.md](tools/README.md)** · Source: [github.com/omdaapi/omdaa-sdk/tree/main/tools](https://github.com/omdaapi/omdaa-sdk/tree/main/tools)
+
+---
+
 ## Platform features
 
 | Feature | Description |

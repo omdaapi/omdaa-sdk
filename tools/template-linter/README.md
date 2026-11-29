@@ -2,6 +2,8 @@
 
 Lint WhatsApp-style message JSON (text, buttons, list) before sending or bulk campaigns.
 
+npm: https://www.npmjs.com/package/@oomdaa/template-linter
+
 ```bash
 npx @oomdaa/template-linter message.json
 npx @oomdaa/template-linter message.json --vars customer_name,order_id

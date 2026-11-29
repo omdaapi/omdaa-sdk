@@ -6,17 +6,19 @@ Open-source utilities for **MCP publishers**, **LobeHub listings**, **WhatsApp A
 
 | Tool | npm | Purpose |
 |------|-----|---------|
-| [MCP Doctor](./mcp-doctor/) | `@oomdaa/mcp-doctor` | Audit Streamable HTTP MCP (tools, prompts, resources) |
-| [WhatsApp Dev CLI](./whatsapp-dev-cli/) | `@oomdaa/whatsapp-dev-cli` | Health, MCP info, number check |
-| [Bulk dry-run](./bulk-dry-run/) | `@oomdaa/bulk-dry-run` | CSV → timing estimate, preview, optional WA checks (no send) |
-| [Template linter](./template-linter/) | `@oomdaa/template-linter` | Buttons, lists, `{{vars}}`, length limits |
-| [API key auditor](./api-key-auditor/) | `@oomdaa/api-key-auditor` | MCP permission probe matrix |
-| [Geo link CLI](./geo-link-cli/) | `@oomdaa/geo-link-cli` | List / create / delete geo links via MCP |
-| [Mail dev CLI](./mail-dev-cli/) | `@oomdaa/mail-dev-cli` | IMAP/SMTP reachability — **mail.omdaa.com** (Contabo) |
-| [LobeHub Listing Kit](./lobehub-listing-kit/) | `@oomdaa/lobehub-listing-kit` | README badge, `lhm.plugin.json`, MCP check |
-| [HTTP MCP Starter](./http-mcp-starter/) | `@oomdaa/http-mcp-starter` | Reference MCP server (local `PORT` / `DEMO_API_KEY`) |
+| [MCP Doctor](./mcp-doctor/) | [`@oomdaa/mcp-doctor`](https://www.npmjs.com/package/@oomdaa/mcp-doctor) | Audit Streamable HTTP MCP (tools, prompts, resources) |
+| [WhatsApp Dev CLI](./whatsapp-dev-cli/) | [`@oomdaa/whatsapp-dev-cli`](https://www.npmjs.com/package/@oomdaa/whatsapp-dev-cli) | Health, MCP info, number check |
+| [Bulk dry-run](./bulk-dry-run/) | [`@oomdaa/bulk-dry-run`](https://www.npmjs.com/package/@oomdaa/bulk-dry-run) | CSV → timing estimate, preview, optional WA checks (no send) |
+| [Template linter](./template-linter/) | [`@oomdaa/template-linter`](https://www.npmjs.com/package/@oomdaa/template-linter) | Buttons, lists, `{{vars}}`, length limits |
+| [API key auditor](./api-key-auditor/) | [`@oomdaa/api-key-auditor`](https://www.npmjs.com/package/@oomdaa/api-key-auditor) | MCP permission probe matrix |
+| [Geo link CLI](./geo-link-cli/) | [`@oomdaa/geo-link-cli`](https://www.npmjs.com/package/@oomdaa/geo-link-cli) | List / create / delete geo links via MCP |
+| [Mail dev CLI](./mail-dev-cli/) | [`@oomdaa/mail-dev-cli`](https://www.npmjs.com/package/@oomdaa/mail-dev-cli) | IMAP/SMTP reachability — **mail.omdaa.com** (Contabo) |
+| [LobeHub Listing Kit](./lobehub-listing-kit/) | [`@oomdaa/lobehub-listing-kit`](https://www.npmjs.com/package/@oomdaa/lobehub-listing-kit) | README badge, `lhm.plugin.json`, MCP check |
+| [HTTP MCP Starter](./http-mcp-starter/) | [`@oomdaa/http-mcp-starter`](https://www.npmjs.com/package/@oomdaa/http-mcp-starter) | Reference MCP server (local `PORT` / `DEMO_API_KEY`) |
 
-Shared library: [`lib/`](./lib/) (`mcp.ts`, CSV parsers, template lint rules).
+**Library (not a standalone CLI):** [`mcp-audit-core`](./mcp-audit-core/) → [`@oomdaa/mcp-audit-core`](https://www.npmjs.com/package/@oomdaa/mcp-audit-core) (used by MCP Doctor & LobeHub kit).
+
+Shared sources: [`lib/`](./lib/) (`mcp.ts`, CSV parsers, template lint rules).
 
 ## npx quick reference
 

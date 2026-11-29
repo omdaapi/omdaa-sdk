@@ -97,6 +97,26 @@ client.messages.send_text({
 
 ---
 
+## أدوات CLI للمطورين (`@oomdaa`)
+
+**10 حزم** على منظمة npm [`@oomdaa`](https://www.npmjs.com/org/oomdaa): تدقيق MCP، فحص واتساب، معاينة حملات بدون إرسال، قوالب، صلاحيات المفتاح، geo، بريد Contabo، جاهزية LobeHub، وخادم MCP مرجعي.
+
+| المجال | الحزمة | أمر سريع |
+|--------|--------|----------|
+| تدقيق MCP | `@oomdaa/mcp-doctor` | `npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp` |
+| WhatsApp API | `@oomdaa/whatsapp-dev-cli` | `npx @oomdaa/whatsapp-dev-cli health` |
+| حملات | `@oomdaa/bulk-dry-run` | `npx @oomdaa/bulk-dry-run --csv phones.csv --message "مرحباً"` |
+| قوالب | `@oomdaa/template-linter` | `npx @oomdaa/template-linter msg.json` |
+| صلاحيات المفتاح | `@oomdaa/api-key-auditor` | `OMDAA_API_KEY=… npx @oomdaa/api-key-auditor` |
+| روابط Geo | `@oomdaa/geo-link-cli` | `OMDAA_API_KEY=… npx @oomdaa/geo-link-cli list` |
+| البريد (Contabo) | `@oomdaa/mail-dev-cli` | `npx @oomdaa/mail-dev-cli test-reachability` |
+| LobeHub | `@oomdaa/lobehub-listing-kit` | `npx @oomdaa/lobehub-listing-kit check --dir .` |
+| MCP مرجعي | `@oomdaa/http-mcp-starter` | `npx @oomdaa/http-mcp-starter` |
+
+الكتالوج والاختبارات والنشر: **[tools/README.md](tools/README.md)** · المصدر: [github.com/omdaapi/omdaa-sdk/tree/main/tools](https://github.com/omdaapi/omdaa-sdk/tree/main/tools)
+
+---
+
 ## مميزات المنصة
 
 | الميزة | الوصف |
