@@ -4,16 +4,16 @@ Open-source utilities for **MCP publishers**, **LobeHub listings**, and **WhatsA
 
 | Tool | Package | Purpose |
 |------|---------|---------|
-| [MCP Doctor](./mcp-doctor/) | `@omdaa/mcp-doctor` | Audit Streamable HTTP MCP servers (discovery, tools, prompts, resources) |
+| [MCP Doctor](./mcp-doctor/) | `@oomdaa/mcp-doctor` | Audit Streamable HTTP MCP servers (discovery, tools, prompts, resources) |
 | [LobeHub Listing Kit](./lobehub-listing-kit/) | `@omdaa/lobehub-listing-kit` | Check README badge, `lhm.plugin.json`, and MCP readiness before publish |
 | [HTTP MCP Starter](./http-mcp-starter/) | `@omdaa/http-mcp-starter` | Minimal reference MCP server (public discovery + protected `tools/call`) |
-| [WhatsApp Dev CLI](./whatsapp-dev-cli/) | `@omdaa/whatsapp-dev-cli` | Health, MCP info, and number checks against `omdaa.com` |
+| [WhatsApp Dev CLI](./whatsapp-dev-cli/) | `@oomdaa/whatsapp-dev-cli` | Health, MCP info, and number checks against `omdaa.com` |
 
 ## Quick start
 
 ```bash
 cd tools/mcp-doctor && npm install && npm test && npm run build
-npx omdaa-mcp-doctor audit https://omdaa.com/api/v1/mcp
+npx @oomdaa/mcp-doctor audit https://omdaa.com/api/v1/mcp
 
 cd ../lobehub-listing-kit && npm install && npm test
 npx omdaa-lobehub-kit check --dir /path/to/repo --url https://omdaa.com/api/v1/mcp
@@ -22,7 +22,7 @@ cd ../http-mcp-starter && npm install && npm test
 npm start
 
 cd ../whatsapp-dev-cli && npm install && npm test
-npx omdaa-wa health
+npx @oomdaa/whatsapp-dev-cli health
 ```
 
 ## Test all tools

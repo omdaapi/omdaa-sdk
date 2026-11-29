@@ -14,5 +14,5 @@ npm install && npm run build && npm start
 Audit with [MCP Doctor](../mcp-doctor/):
 
 ```bash
-npx omdaa-mcp-doctor audit http://127.0.0.1:8787/mcp --api-key demo-secret-key
+npx @oomdaa/mcp-doctor audit http://127.0.0.1:8787/mcp --api-key demo-secret-key
 ```

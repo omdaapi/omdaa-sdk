@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { auditMcpServer } from '@omdaa/mcp-audit-core';
+import { auditMcpServer } from '@oomdaa/mcp-audit-core';
 
 describe('mcp-doctor audit', () => {
   it('returns structured report', async () => {

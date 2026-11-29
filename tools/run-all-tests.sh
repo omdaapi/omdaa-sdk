@@ -18,10 +18,10 @@ run_pkg mcp-audit-core
 
 run_pkg_with_local_audit() {
   local dir="$1"
-  echo "━━━ $dir (local @omdaa/mcp-audit-core) ━━━"
+  echo "━━━ $dir (local @oomdaa/mcp-audit-core) ━━━"
   cd "$ROOT/$dir"
   rm -rf node_modules package-lock.json 2>/dev/null || true
-  npm install "@omdaa/mcp-audit-core@file:../mcp-audit-core" --legacy-peer-deps --silent 2>&1 | tail -5
+  npm install "@oomdaa/mcp-audit-core@file:../mcp-audit-core" --legacy-peer-deps --silent 2>&1 | tail -5
   if grep -q '"build"' package.json; then npm run build; fi
   npm test
 }

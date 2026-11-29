@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 import { createMcpServer, API_KEY } from './server.js';
 import type { Server } from 'node:http';
-import { auditMcpServer } from '@omdaa/mcp-audit-core';
+import { auditMcpServer } from '@oomdaa/mcp-audit-core';
 
 let server: Server;
 let base: string;

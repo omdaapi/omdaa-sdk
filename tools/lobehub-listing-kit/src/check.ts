@@ -1,6 +1,6 @@
 import { readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
-import { auditMcpServer, type McpAuditReport } from '@omdaa/mcp-audit-core';
+import { auditMcpServer, type McpAuditReport } from '@oomdaa/mcp-audit-core';
 
 export type ListingCheck = {
   key: string;

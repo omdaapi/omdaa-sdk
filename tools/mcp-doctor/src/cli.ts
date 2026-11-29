@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { auditMcpServer, type McpAuditReport } from '@omdaa/mcp-audit-core';
+import { auditMcpServer, type McpAuditReport } from '@oomdaa/mcp-audit-core';
 
 function usage() {
   console.error(`Usage:

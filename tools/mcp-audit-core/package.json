@@ -1,6 +1,6 @@
 {
-  "name": "@omdaa/mcp-audit-core",
-  "version": "1.0.2",
+  "name": "@oomdaa/mcp-audit-core",
+  "version": "1.0.0",
   "description": "Shared MCP JSON-RPC audit logic for Omdaa developer tools",
   "type": "module",
   "main": "dist/index.js",

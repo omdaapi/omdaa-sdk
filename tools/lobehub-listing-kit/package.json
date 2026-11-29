@@ -12,7 +12,7 @@
   },
   "license": "Apache-2.0",
   "dependencies": {
-    "@omdaa/mcp-audit-core": "file:../mcp-audit-core"
+    "@oomdaa/mcp-audit-core": "file:../mcp-audit-core"
   },
   "devDependencies": {
     "tsup": "^8.0.1",

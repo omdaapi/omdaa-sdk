@@ -1,6 +1,6 @@
 {
-  "name": "@omdaa/mcp-doctor",
-  "version": "1.0.3",
+  "name": "@oomdaa/mcp-doctor",
+  "version": "1.0.0",
   "description": "Audit Streamable HTTP MCP servers — tools, prompts, resources, LobeHub-style readiness",
   "type": "module",
   "bin": {
@@ -33,7 +33,7 @@
     "omdaa"
   ],
   "dependencies": {
-    "@omdaa/mcp-audit-core": "file:../mcp-audit-core"
+    "@oomdaa/mcp-audit-core": "file:../mcp-audit-core"
   },
   "devDependencies": {
     "tsup": "^8.0.1",
