@@ -1,9 +1,16 @@
 {
-  "name": "@omdaa/http-mcp-starter",
+  "name": "@oomdaa/http-mcp-starter",
   "version": "1.0.0",
   "description": "Minimal Streamable HTTP MCP reference — public discovery, protected tools/call",
   "type": "module",
   "main": "dist/server.js",
+  "bin": {
+    "omdaa-http-mcp-starter": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsup src/server.ts --format esm",
     "start": "node dist/server.js",
@@ -11,10 +18,22 @@
     "test": "vitest run"
   },
   "license": "Apache-2.0",
-  "dependencies": {
-    "@oomdaa/mcp-audit-core": "file:../mcp-audit-core"
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omdaapi/omdaa-sdk.git",
+    "directory": "tools/http-mcp-starter"
   },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "streamable-http",
+    "starter",
+    "omdaa"
+  ],
   "devDependencies": {
+    "@oomdaa/mcp-audit-core": "^1.0.0",
     "tsup": "^8.0.1",
     "tsx": "^4.7.0",
     "typescript": "^5.3.3",

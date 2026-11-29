@@ -1,0 +1,7 @@
+{
+  "identifier": "fixture-test",
+  "name": "Fixture test plugin",
+  "version": "1.0.0",
+  "cloudEndpoint": "https://example.com/mcp",
+  "tools": [{ "name": "ping" }]
+}

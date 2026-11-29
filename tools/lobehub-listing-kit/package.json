@@ -1,16 +1,35 @@
 {
-  "name": "@omdaa/lobehub-listing-kit",
+  "name": "@oomdaa/lobehub-listing-kit",
   "version": "1.0.0",
   "description": "Check README badge, lhm.plugin.json, and MCP endpoint before LobeHub publish",
   "type": "module",
   "bin": {
     "omdaa-lobehub-kit": "dist/cli.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "templates",
+    "fixtures"
+  ],
   "scripts": {
     "build": "tsup src/cli.ts --format esm",
     "test": "vitest run"
   },
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omdaapi/omdaa-sdk.git",
+    "directory": "tools/lobehub-listing-kit"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "lobehub",
+    "omdaa"
+  ],
   "dependencies": {
     "@oomdaa/mcp-audit-core": "file:../mcp-audit-core"
   },
@@ -18,5 +37,8 @@
     "tsup": "^8.0.1",
     "typescript": "^5.3.3",
     "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

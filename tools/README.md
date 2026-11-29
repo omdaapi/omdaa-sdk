@@ -13,8 +13,8 @@ Open-source utilities for **MCP publishers**, **LobeHub listings**, **WhatsApp A
 | [API key auditor](./api-key-auditor/) | `@oomdaa/api-key-auditor` | MCP permission probe matrix |
 | [Geo link CLI](./geo-link-cli/) | `@oomdaa/geo-link-cli` | List / create / delete geo links via MCP |
 | [Mail dev CLI](./mail-dev-cli/) | `@oomdaa/mail-dev-cli` | IMAP/SMTP reachability — **mail.omdaa.com** (Contabo) |
-| [LobeHub Listing Kit](./lobehub-listing-kit/) | `@omdaa/lobehub-listing-kit` *(source only)* | README badge, `lhm.plugin.json`, MCP check |
-| [HTTP MCP Starter](./http-mcp-starter/) | `@omdaa/http-mcp-starter` *(source only)* | Reference MCP server |
+| [LobeHub Listing Kit](./lobehub-listing-kit/) | `@oomdaa/lobehub-listing-kit` | README badge, `lhm.plugin.json`, MCP check |
+| [HTTP MCP Starter](./http-mcp-starter/) | `@oomdaa/http-mcp-starter` | Reference MCP server (local `PORT` / `DEMO_API_KEY`) |
 
 Shared library: [`lib/`](./lib/) (`mcp.ts`, CSV parsers, template lint rules).
 
@@ -41,6 +41,11 @@ OMDAA_API_KEY=omdaa_xxx npx @oomdaa/geo-link-cli create --title "Campaign" --url
 npx @oomdaa/mail-dev-cli discover
 npx @oomdaa/mail-dev-cli test-reachability
 OMDAA_MAIL_USER=you@omdaa.com OMDAA_MAIL_PASS=*** npx @oomdaa/mail-dev-cli test-imap
+
+npx @oomdaa/lobehub-listing-kit check --dir . --url https://omdaa.com/api/v1/mcp
+
+npx @oomdaa/http-mcp-starter
+# then: npx @oomdaa/mcp-doctor audit http://127.0.0.1:8787/mcp --api-key demo-secret-key
 ```
 
 ## Develop from source
@@ -59,7 +64,8 @@ From **omdaa-main** repo root (requires `NPM_TOKEN` with publish on org `oomdaa`
 
 ```bash
 bash scripts/publish-tools-npm.sh new    # bulk, template, auditor, geo, mail
-bash scripts/publish-tools-npm.sh all    # includes mcp-doctor, whatsapp, audit-core
+bash scripts/publish-tools-npm.sh extra  # lobehub-listing-kit, http-mcp-starter
+bash scripts/publish-tools-npm.sh all    # every @oomdaa tool
 ```
 
 Defaults: `NPM_PUBLISH_MODE=scoped`, `NPM_PUBLISH_SCOPE=oomdaa`.

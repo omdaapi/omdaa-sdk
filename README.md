@@ -208,8 +208,8 @@ Open-source CLIs for MCP, WhatsApp, campaigns, and mail — source in **[tools/]
 | API key auditor | [`@oomdaa/api-key-auditor`](https://www.npmjs.com/package/@oomdaa/api-key-auditor) | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/api-key-auditor` |
 | Geo link CLI | [`@oomdaa/geo-link-cli`](https://www.npmjs.com/package/@oomdaa/geo-link-cli) | `OMDAA_API_KEY=omdaa_xxx npx @oomdaa/geo-link-cli list` |
 | Mail dev CLI | [`@oomdaa/mail-dev-cli`](https://www.npmjs.com/package/@oomdaa/mail-dev-cli) | `npx @oomdaa/mail-dev-cli test-reachability` |
-| LobeHub Kit | *(monorepo only, not on npm yet)* | `npx omdaa-lobehub-kit check --dir . --url https://omdaa.com/api/v1/mcp` |
-| HTTP MCP Starter | *(reference server)* | `cd tools/http-mcp-starter && npm start` |
+| LobeHub Kit | [`@oomdaa/lobehub-listing-kit`](https://www.npmjs.com/package/@oomdaa/lobehub-listing-kit) | `npx @oomdaa/lobehub-listing-kit check --dir . --url https://omdaa.com/api/v1/mcp` |
+| HTTP MCP Starter | [`@oomdaa/http-mcp-starter`](https://www.npmjs.com/package/@oomdaa/http-mcp-starter) | `npx @oomdaa/http-mcp-starter` |
 
 **Mail:** Omdaa Mail runs on **Contabo** (`mail.omdaa.com`), not Hostinger.
 
