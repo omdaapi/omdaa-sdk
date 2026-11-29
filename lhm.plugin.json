@@ -1,0 +1,2475 @@
+{
+  "cloudEndpoint": "https://omdaa.com/api/v1/mcp",
+  "description": "Official Omdaa WhatsApp + Mail MCP (109 tools). Free forever. Sessions, messaging, groups, bulk, webhooks, Omdaa Mail, integrations. Wassenger MCP alternative. Auth: Authorization Bearer OMDAA_API_KEY.",
+  "identifier": "omdaapi-omdaa-sdk",
+  "name": "Omdaa API — Free Forever WhatsApp + Mail MCP",
+  "prompts": [
+    {
+      "name": "connect_whatsapp_session",
+      "title": "Connect WhatsApp session",
+      "description": "Create a WhatsApp session, fetch QR (or pairing code), and confirm connection status.",
+      "arguments": [
+        {
+          "name": "deviceName",
+          "description": "Friendly device name (optional)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "send_whatsapp_text",
+      "title": "Send WhatsApp text message",
+      "description": "Send a text message to a phone number on a connected session.",
+      "arguments": [
+        {
+          "name": "sessionId",
+          "description": "WhatsApp session ID",
+          "required": true
+        },
+        {
+          "name": "to",
+          "description": "Recipient phone in international format without +",
+          "required": true
+        },
+        {
+          "name": "message",
+          "description": "Message body",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "setup_webhook",
+      "title": "Configure inbound webhook",
+      "description": "Set and test the account webhook URL for message events.",
+      "arguments": [
+        {
+          "name": "url",
+          "description": "HTTPS webhook endpoint",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "omdaa_mail_quickstart",
+      "title": "Omdaa Mail quickstart",
+      "description": "Create or list @omdaa.com mailboxes and send a test email via MCP.",
+      "arguments": [
+        {
+          "name": "localPart",
+          "description": "Mailbox local-part (e.g. support)",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "Omdaa MCP overview",
+      "uri": "omdaa://docs/mcp-overview",
+      "description": "Endpoint, auth, and install summary for the Omdaa MCP server.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "name": "MCP tool catalog",
+      "uri": "omdaa://docs/tool-catalog",
+      "description": "Names of all registered Omdaa MCP tools.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "name": "MCP authentication",
+      "uri": "omdaa://docs/auth",
+      "description": "How to authenticate MCP requests with Bearer API keys.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "name": "Omdaa dashboard links",
+      "uri": "omdaa://links/dashboard",
+      "description": "Dashboard, API keys, sessions, and docs URLs.",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "tools": [
+    {
+      "name": "list_sessions",
+      "description": "List all WhatsApp sessions for the authenticated user. Returns sessionId, status, and connection state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "create_session",
+      "description": "Create a new WhatsApp session. Returns sessionId. Then call get_qr to retrieve the QR code for scanning with WhatsApp mobile app.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deviceName": {
+            "type": "string",
+            "description": "Friendly device/session name (optional, default: Cursor MCP)"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "description": "Optional: international phone without + (10-15 digits) to prefer pairing code instead of QR"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_qr",
+      "description": "Get QR code for a session (JSON with qrCode data URL / imageUrl). Scan with WhatsApp → Linked Devices. Wait a few seconds after create_session if QR is not ready yet, then retry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "regenerate": {
+            "type": "boolean",
+            "description": "If true, force regenerate QR when expired or missing"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "regenerate_qr",
+      "description": "Force regenerate QR for a session (alias of get_qr with regenerate=true).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "get_session_status",
+      "description": "Get live connection status for a WhatsApp session (open, connecting, close).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "delete_session",
+      "description": "Permanently delete a WhatsApp session and related data. Requires confirm=true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "Must be true to confirm permanent deletion"
+          }
+        },
+        "required": [
+          "sessionId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "logout_session",
+      "description": "Logout WhatsApp session (unlink device) but keep the session record in the database.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "pause_session",
+      "description": "Pause auto-reconnect/QR for a session until the user requests QR again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "restart_session",
+      "description": "Restart a WhatsApp session (close socket and reconnect).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "get_connection_state",
+      "description": "Get Evolution-compatible connection state for a session (open / connecting / close).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "set_presence",
+      "description": "Set WhatsApp presence for a connected session (available, unavailable, composing, recording, paused).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "presence": {
+            "type": "string",
+            "enum": [
+              "available",
+              "unavailable",
+              "composing",
+              "recording",
+              "paused"
+            ],
+            "description": "Presence state"
+          }
+        },
+        "required": [
+          "sessionId",
+          "presence"
+        ]
+      }
+    },
+    {
+      "name": "update_session_settings",
+      "description": "Update session settings (rejectCall, msgCall, groupsIgnore, alwaysOnline, readMessages, readStatus, syncFullHistory).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "settings": {
+            "type": "object",
+            "description": "Partial settings object to merge"
+          }
+        },
+        "required": [
+          "sessionId",
+          "settings"
+        ]
+      }
+    },
+    {
+      "name": "set_proxy",
+      "description": "Set and persist an HTTP/HTTPS proxy for a WhatsApp session (tests connectivity first).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "host": {
+            "type": "string",
+            "description": "Proxy host"
+          },
+          "port": {
+            "type": "number",
+            "description": "Proxy port"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "http",
+              "https"
+            ],
+            "description": "Proxy protocol (default http)"
+          },
+          "username": {
+            "type": "string",
+            "description": "Optional proxy username"
+          },
+          "password": {
+            "type": "string",
+            "description": "Optional proxy password"
+          }
+        },
+        "required": [
+          "sessionId",
+          "host",
+          "port"
+        ]
+      }
+    },
+    {
+      "name": "remove_proxy",
+      "description": "Remove proxy configuration from a WhatsApp session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "send_text_message",
+      "description": "Send a text WhatsApp message from a connected session. Requires sessionId, recipient phone/JID, and message text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient phone (e.g. 966501234567) or JID"
+          },
+          "message": {
+            "type": "string",
+            "description": "Message text to send"
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "send_media",
+      "description": "Send image, video, audio, or document via URL or base64. Provide mediaUrl OR mediaBase64, plus type (image|video|audio|document).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient phone or JID"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "audio",
+              "document"
+            ],
+            "description": "Media type"
+          },
+          "mediaUrl": {
+            "type": "string",
+            "description": "Public HTTPS URL to download media (max 15MB)"
+          },
+          "mediaBase64": {
+            "type": "string",
+            "description": "Base64 or data-URL encoded media"
+          },
+          "caption": {
+            "type": "string",
+            "description": "Optional caption"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "File name for document type"
+          },
+          "mimetype": {
+            "type": "string",
+            "description": "MIME type (optional, inferred when possible)"
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "type"
+        ]
+      }
+    },
+    {
+      "name": "send_buttons",
+      "description": "Send interactive WhatsApp buttons (max 3 reply buttons). Requires title/text and buttons array with displayText.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient phone or JID"
+          },
+          "title": {
+            "type": "string",
+            "description": "Message title / header text"
+          },
+          "text": {
+            "type": "string",
+            "description": "Alias for title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Body description under title"
+          },
+          "footer": {
+            "type": "string",
+            "description": "Footer text"
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "description": "Optional thumbnail image URL"
+          },
+          "buttons": {
+            "type": "array",
+            "description": "Up to 3 buttons",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "reply (default), url, call, copy"
+                },
+                "displayText": {
+                  "type": "string",
+                  "description": "Button label"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Alias for displayText"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "Reply button id"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "URL button link"
+                },
+                "phoneNumber": {
+                  "type": "string",
+                  "description": "Call button number"
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "buttons"
+        ]
+      }
+    },
+    {
+      "name": "check_whatsapp_number",
+      "description": "Check if phone numbers are registered on WhatsApp. Requires a connected session. Returns exists + jid per number.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Phone numbers to check (e.g. [\"966501234567\"])"
+          }
+        },
+        "required": [
+          "sessionId",
+          "numbers"
+        ]
+      }
+    },
+    {
+      "name": "list_chats",
+      "description": "List recent WhatsApp chats for the user (optionally filter by sessionId).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Optional session filter"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max chats (default 30, max 100)"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_messages",
+      "description": "Get messages for a chat (remoteJid) or recent received/sent messages. Provide remoteJid for a chat, or direction=received|sent.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "remoteJid": {
+            "type": "string",
+            "description": "Chat JID (e.g. 9665…@s.whatsapp.net)"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "Optional session filter"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "received",
+              "sent"
+            ],
+            "description": "If remoteJid omitted: list received or sent"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max messages (default 50)"
+          },
+          "skip": {
+            "type": "number",
+            "description": "Offset"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_messages",
+      "description": "Search message text/captions for the authenticated user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search text"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max results (default 50)"
+          },
+          "skip": {
+            "type": "number",
+            "description": "Offset"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "list_contacts",
+      "description": "List contacts from connected WhatsApp session(s).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Optional: specific connected session"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_webhook_config",
+      "description": "Get account webhook configuration (URL, events, enabled). Optional sessionId also returns session-level webhook fields if present.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Optional session ID"
+          }
+        }
+      }
+    },
+    {
+      "name": "set_webhook",
+      "description": "Set account webhook URL, secret, and events.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Webhook HTTPS URL"
+          },
+          "secret": {
+            "type": "string",
+            "description": "HMAC secret (optional; auto-generated if omitted)"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Event names or [\"*\"]"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Enable/disable webhook"
+          },
+          "byEvents": {
+            "type": "boolean",
+            "description": "Evolution-style per-event paths"
+          }
+        }
+      }
+    },
+    {
+      "name": "test_webhook",
+      "description": "Send a signed test webhook event (no WhatsApp session required).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "remove_webhook",
+      "description": "Remove account webhook configuration. Requires confirm=true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "confirm": {
+            "type": "boolean",
+            "description": "Must be true"
+          }
+        },
+        "required": [
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "list_webhook_events",
+      "description": "List recent webhook delivery attempts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "description": "Default 50"
+          },
+          "skip": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "description": "Filter by status"
+          },
+          "event": {
+            "type": "string",
+            "description": "Filter by event name"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_webhook_stats",
+      "description": "Get webhook delivery statistics for the account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_profile",
+      "description": "Get authenticated user profile (no password/secrets).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "update_profile",
+      "description": "Update safe profile fields: name, phone, username, avatar.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_account_stats",
+      "description": "Dashboard/account usage stats (sessions, messages, plan usage).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_mcp_usage",
+      "description": "MCP usage stats for this account (tool call counts / recent events).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_integrations",
+      "description": "Platform integration status (n8n, Omdaa AI, free API, event bus, etc.).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_openai_bots",
+      "description": "List Omdaa AI / OpenAI bots for a session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "upsert_openai_bot",
+      "description": "Create or update an Omdaa AI bot. Pass botId to update; otherwise create (requires sessionId + model).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "botId": {
+            "type": "string",
+            "description": "Existing bot ID to update"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "Required when creating"
+          },
+          "model": {
+            "type": "string",
+            "description": "Required when creating"
+          },
+          "provider": {
+            "type": "string",
+            "description": "groq|openai|openrouter|custom"
+          },
+          "systemPrompt": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "temperature": {
+            "type": "number"
+          },
+          "maxTokens": {
+            "type": "number"
+          },
+          "triggerType": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "apiKey": {
+            "type": "string",
+            "description": "Optional bot-level API key"
+          }
+        }
+      }
+    },
+    {
+      "name": "test_openai_bot",
+      "description": "Send a short test prompt to an Omdaa AI bot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "botId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "botId"
+        ]
+      }
+    },
+    {
+      "name": "list_n8n_bots",
+      "description": "List n8n bots for a session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "upsert_n8n_bot",
+      "description": "Create or update an n8n bot. Pass botId to update; otherwise create (requires sessionId + webhookUrl).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "botId": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "webhookUrl": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "basicAuthUser": {
+            "type": "string"
+          },
+          "basicAuthPass": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "test_n8n_bot",
+      "description": "Test n8n bot webhook connectivity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "botId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "botId"
+        ]
+      }
+    },
+    {
+      "name": "get_free_api_config",
+      "description": "Get Free API config snapshot (keys prefixes, webhook, session).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_free_outbox_stats",
+      "description": "Get Free API outbox delivery statistics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_geo_links",
+      "description": "List Geo tracking links for the account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "create_geo_link",
+      "description": "Create a Geo tracking link (title required).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "destinationUrl": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "description": "Optional custom short code"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "delete_geo_link",
+      "description": "Delete a Geo tracking link. Requires confirm=true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "linkId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "list_api_keys",
+      "description": "List API keys (prefix + metadata only — never full secrets).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "create_api_key",
+      "description": "Create an API key. JWT auth only (not callable with an API key). Returns plaintext key once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Permission scopes (optional)"
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "ISO date (optional)"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "revoke_api_key",
+      "description": "Revoke an API key. JWT auth only. Requires confirm=true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "keyId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "rotate_api_key",
+      "description": "Rotate an API key. JWT auth only. Returns new plaintext key once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyId"
+        ]
+      }
+    },
+    {
+      "name": "list_mailboxes",
+      "description": "List free Omdaa Mail mailboxes for the account (up to 5 lifetime). Returns used/limit, domains, and webmail URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "check_mailbox_availability",
+      "description": "Check if a mailbox username is available on omdaa.com or omdaa.net before creation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "Local part (3-30 chars, starts with letter)"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "omdaa.com",
+              "omdaa.net"
+            ],
+            "description": "Mailbox domain"
+          }
+        },
+        "required": [
+          "username",
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "create_mailbox",
+      "description": "Create a free Omdaa Mail mailbox. Requires verified account email. Returns password once. Use generatePassword=true to auto-generate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "omdaa.com",
+              "omdaa.net"
+            ]
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Optional display name"
+          },
+          "password": {
+            "type": "string",
+            "description": "Mailbox password (8-128 chars) — omit if generatePassword=true"
+          },
+          "generatePassword": {
+            "type": "boolean",
+            "description": "Auto-generate a strong password (recommended)"
+          }
+        },
+        "required": [
+          "username",
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "delete_mailbox",
+      "description": "Permanently delete an Omdaa Mail mailbox. Requires confirm=true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string",
+            "description": "Mailbox MongoDB id from list_mailboxes"
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "Must be true"
+          }
+        },
+        "required": [
+          "mailboxId",
+          "confirm"
+        ]
+      }
+    },
+    {
+      "name": "get_mailbox_credentials",
+      "description": "Get IMAP/SMTP credentials for a mailbox (address + password + server settings). Sensitive — use carefully.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mailboxId"
+        ]
+      }
+    },
+    {
+      "name": "update_mailbox_password",
+      "description": "Rotate mailbox login password on mail.omdaa.com. Use generatePassword=true for auto-generated password.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "generatePassword": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mailboxId"
+        ]
+      }
+    },
+    {
+      "name": "create_mailbox_app_password",
+      "description": "Create a named app password (rotates mailbox password on server). Returns plaintext password once.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "Label e.g. iPhone, Outlook, Server"
+          }
+        },
+        "required": [
+          "mailboxId",
+          "name"
+        ]
+      }
+    },
+    {
+      "name": "list_mail_folders",
+      "description": "List IMAP folders for a mailbox (INBOX, Sent, Drafts, etc.).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string",
+            "description": "Optional — defaults to first active mailbox"
+          }
+        }
+      }
+    },
+    {
+      "name": "list_mail_messages",
+      "description": "List email messages in a folder (default INBOX). Supports page, limit, search.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string",
+            "description": "IMAP folder (default INBOX)"
+          },
+          "page": {
+            "type": "number",
+            "description": "Page number (default 1)"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Per page (5-50, default 25)"
+          },
+          "search": {
+            "type": "string",
+            "description": "Optional subject/from search"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_mail_message",
+      "description": "Read a single email by IMAP UID in a folder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "number",
+            "description": "IMAP message UID"
+          },
+          "folder": {
+            "type": "string",
+            "description": "Folder (default INBOX)"
+          }
+        },
+        "required": [
+          "uid"
+        ]
+      }
+    },
+    {
+      "name": "send_mail",
+      "description": "Send email from an Omdaa Mail mailbox via SMTP. Rate limited per account. Requires to + subject + text or html.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient email or comma-separated list"
+          },
+          "cc": {
+            "type": "string"
+          },
+          "bcc": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "description": "Plain text body"
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML body"
+          },
+          "fromName": {
+            "type": "string",
+            "description": "Optional display name"
+          },
+          "replyTo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "mark_mail_seen",
+      "description": "Mark an email as read/unread by UID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "number"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "seen": {
+            "type": "boolean",
+            "description": "true=read, false=unread (default true)"
+          }
+        },
+        "required": [
+          "uid"
+        ]
+      }
+    },
+    {
+      "name": "delete_mail_message",
+      "description": "Delete an email by IMAP UID from a folder.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "number"
+          },
+          "folder": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ]
+      }
+    },
+    {
+      "name": "send_list_message",
+      "description": "Send WhatsApp interactive list message (sections + rows).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "buttonText": {
+            "type": "string"
+          },
+          "footerText": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "array",
+            "description": "Array of { title, rows: [{ rowId, title, description }] }"
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "title",
+          "buttonText",
+          "sections"
+        ]
+      }
+    },
+    {
+      "name": "send_poll",
+      "description": "Send a WhatsApp poll (2–12 options).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "question",
+          "options"
+        ]
+      }
+    },
+    {
+      "name": "get_poll_results",
+      "description": "Get stored poll results by poll message id (from your account messages).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pollId": {
+            "type": "string",
+            "description": "WhatsApp message id of the poll"
+          }
+        },
+        "required": [
+          "pollId"
+        ]
+      }
+    },
+    {
+      "name": "send_location",
+      "description": "Send a location pin.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "latitude",
+          "longitude"
+        ]
+      }
+    },
+    {
+      "name": "send_contact",
+      "description": "Send a contact card (vCard).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string"
+          },
+          "contact": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "phone"
+            ]
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "contact"
+        ]
+      }
+    },
+    {
+      "name": "send_voice_note",
+      "description": "Send voice note (PTT audio) via URL or base64.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string"
+          },
+          "mediaUrl": {
+            "type": "string"
+          },
+          "mediaBase64": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "send_sticker",
+      "description": "Send sticker via HTTPS URL or base64 webp.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string"
+          },
+          "stickerUrl": {
+            "type": "string"
+          },
+          "stickerBase64": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "send_reaction",
+      "description": "React to a message with an emoji.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string",
+            "description": "Chat JID"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "remoteJid": {
+            "type": "string",
+            "description": "Original chat JID of the message"
+          },
+          "fromMe": {
+            "type": "boolean"
+          },
+          "reaction": {
+            "type": "string",
+            "description": "Emoji or empty string to remove"
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "messageId",
+          "reaction"
+        ]
+      }
+    },
+    {
+      "name": "send_whatsapp_status",
+      "description": "Post a WhatsApp status (text or media).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "statusType": {
+            "type": "string",
+            "enum": [
+              "text",
+              "image",
+              "video"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "mediaUrl": {
+            "type": "string"
+          },
+          "mediaBase64": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "statusType"
+        ]
+      }
+    },
+    {
+      "name": "forward_message",
+      "description": "Forward a stored message to one or more recipients.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "Stored messageId in Omdaa DB"
+          },
+          "to": {
+            "type": "string",
+            "description": "Recipient JID or phone, or array of JIDs"
+          }
+        },
+        "required": [
+          "sessionId",
+          "messageId",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "schedule_message",
+      "description": "Schedule a text message for future delivery.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "scheduledTime": {
+            "type": "string",
+            "description": "ISO 8601 datetime"
+          },
+          "replyTo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "message",
+          "scheduledTime"
+        ]
+      }
+    },
+    {
+      "name": "list_scheduled_messages",
+      "description": "List scheduled messages for the account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "page": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "cancel_scheduled_message",
+      "description": "Cancel a pending scheduled message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scheduledMessageId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scheduledMessageId"
+        ]
+      }
+    },
+    {
+      "name": "mark_chat_read",
+      "description": "Mark all messages in a chat as read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "jid": {
+            "type": "string",
+            "description": "Chat JID (phone@s.whatsapp.net or group@g.us)"
+          }
+        },
+        "required": [
+          "sessionId",
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "send_read_receipt",
+      "description": "Send read receipt for a specific message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "jid": {
+            "type": "string",
+            "description": "Chat JID (phone@s.whatsapp.net or group@g.us)"
+          },
+          "messageKey": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "remoteJid": {
+                "type": "string"
+              },
+              "fromMe": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "required": [
+          "sessionId",
+          "jid",
+          "messageKey"
+        ]
+      }
+    },
+    {
+      "name": "send_typing_indicator",
+      "description": "Send typing indicator in a chat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "jid": {
+            "type": "string",
+            "description": "Chat JID (phone@s.whatsapp.net or group@g.us)"
+          },
+          "isTyping": {
+            "type": "boolean",
+            "description": "Default true"
+          }
+        },
+        "required": [
+          "sessionId",
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "send_recording_indicator",
+      "description": "Send voice recording indicator in a chat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "jid": {
+            "type": "string",
+            "description": "Chat JID (phone@s.whatsapp.net or group@g.us)"
+          },
+          "isRecording": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sessionId",
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "list_groups",
+      "description": "List WhatsApp groups from connected session(s). Optional sessionId filter.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "Optional — only this session"
+          }
+        }
+      }
+    },
+    {
+      "name": "get_group_details",
+      "description": "Get WhatsApp group metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "groupId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "groupId"
+        ]
+      }
+    },
+    {
+      "name": "send_group_message",
+      "description": "Send text message to a WhatsApp group.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "groupId",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "create_group",
+      "description": "Create a WhatsApp group.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Phone numbers or JIDs"
+          }
+        },
+        "required": [
+          "sessionId",
+          "subject",
+          "participants"
+        ]
+      }
+    },
+    {
+      "name": "add_group_participants",
+      "description": "Add participants to a group.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "sessionId",
+          "groupId",
+          "participants"
+        ]
+      }
+    },
+    {
+      "name": "remove_group_participants",
+      "description": "Remove participants from a group.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "sessionId",
+          "groupId",
+          "participants"
+        ]
+      }
+    },
+    {
+      "name": "get_group_invite_link",
+      "description": "Get group invite link code/URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "groupId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "groupId"
+        ]
+      }
+    },
+    {
+      "name": "list_message_templates",
+      "description": "List user message templates (Omdaa template library).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "category": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "render_message_template",
+      "description": "Render template with variables (preview text).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string"
+          },
+          "variables": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "templateId"
+        ]
+      }
+    },
+    {
+      "name": "send_from_template",
+      "description": "Send WhatsApp message from a saved template.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string"
+          },
+          "variables": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "templateId",
+          "sessionId",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "create_bulk_campaign",
+      "description": "Queue bulk send to multiple phone numbers (same message).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "recipients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "phone": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "delayMs": {
+            "type": "number",
+            "description": "Optional delay between sends"
+          }
+        },
+        "required": [
+          "sessionId",
+          "recipients",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "get_bulk_job_status",
+      "description": "Get bulk campaign job status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bulkJobId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bulkJobId"
+        ]
+      }
+    },
+    {
+      "name": "pause_bulk_job",
+      "description": "Pause bulk queue processing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bulkJobId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bulkJobId"
+        ]
+      }
+    },
+    {
+      "name": "resume_bulk_job",
+      "description": "Resume bulk queue processing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bulkJobId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bulkJobId"
+        ]
+      }
+    },
+    {
+      "name": "list_labels",
+      "description": "List CRM labels for the account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "assign_label_to_message",
+      "description": "Assign a label to a stored message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "labelId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string",
+            "description": "MongoDB message _id or messageId"
+          }
+        },
+        "required": [
+          "labelId",
+          "messageId"
+        ]
+      }
+    },
+    {
+      "name": "sync_contacts",
+      "description": "Sync WhatsApp contacts from a connected session into Omdaa DB.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "get_contact_info",
+      "description": "Get contact profile info from WhatsApp.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "jid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "archive_chat",
+      "description": "Archive or unarchive a chat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "jid": {
+            "type": "string",
+            "description": "Chat JID (phone@s.whatsapp.net or group@g.us)"
+          },
+          "archive": {
+            "type": "boolean",
+            "description": "true=archive, false=unarchive"
+          }
+        },
+        "required": [
+          "sessionId",
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "pin_chat",
+      "description": "Pin or unpin a chat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "jid": {
+            "type": "string",
+            "description": "Chat JID (phone@s.whatsapp.net or group@g.us)"
+          },
+          "pin": {
+            "type": "boolean",
+            "description": "true=pin, false=unpin"
+          }
+        },
+        "required": [
+          "sessionId",
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "block_contact",
+      "description": "Block or unblock a contact.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "jid": {
+            "type": "string",
+            "description": "Chat JID (phone@s.whatsapp.net or group@g.us)"
+          },
+          "block": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sessionId",
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "get_chat_statistics",
+      "description": "Message statistics for a chat JID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "jid": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sessionId",
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "get_message_stats",
+      "description": "Account message statistics (sent/received counts).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "number",
+            "description": "Default 7"
+          }
+        }
+      }
+    },
+    {
+      "name": "clear_session_cache",
+      "description": "Clear Redis session status/health cache (not auth store).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "reset_qr_limit",
+      "description": "Reset QR regeneration attempt counter for a session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "get_session_diagnostics",
+      "description": "Connection, QR, proxy, and handler health snapshot for a session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          }
+        },
+        "required": [
+          "sessionId"
+        ]
+      }
+    },
+    {
+      "name": "replay_webhook_delivery",
+      "description": "Re-send a past webhook event payload to your configured URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "webhookEventId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "webhookEventId"
+        ]
+      }
+    },
+    {
+      "name": "summarize_chat",
+      "description": "Summarize recent messages in a chat (text rollup for AI agents).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          },
+          "jid": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Max messages, default 30"
+          }
+        },
+        "required": [
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "suggest_reply",
+      "description": "Suggest 3 short reply options based on recent chat messages (heuristic; use OpenAI bot for full AI).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jid": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "jid"
+        ]
+      }
+    },
+    {
+      "name": "send_interactive_template",
+      "description": "Send Evolution-style interactive template buttons message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "description": "WhatsApp session ID"
+          },
+          "to": {
+            "type": "string"
+          },
+          "templateButtons": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "sessionId",
+          "to",
+          "templateButtons"
+        ]
+      }
+    },
+    {
+      "name": "get_health",
+      "description": "Get Omdaa API health status and version (no session required).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "version": "2.4.0",
+  "homepage": "https://omdaa.com/mcp",
+  "author": "Omdaa API",
+  "authorUrl": "https://github.com/omdaapi",
+  "category": "developer",
+  "tags": [
+    "whatsapp",
+    "mcp",
+    "omdaa",
+    "cursor",
+    "baileys",
+    "mail",
+    "webhooks",
+    "free",
+    "wassenger",
+    "automation",
+    "groups",
+    "bulk"
+  ],
+  "icon": "https://omdaa.com/icons/logo-marketplace-512.png"
+}
