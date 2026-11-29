@@ -8,6 +8,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Free Forever](https://img.shields.io/badge/Pricing-Free%20Forever-10B981.svg)](https://omdaa.com)
+[![MCP Badge](https://lobehub.com/badge/mcp/omdaapi-omdaa-sdk)](https://lobehub.com/mcp/omdaapi-omdaa-sdk)
 
 ### Package registry status
 
@@ -88,7 +89,7 @@ Connect WhatsApp to **Cursor** with one click — send messages, verify numbers,
 }
 ```
 
-**MCP v2.3.0 tools (109):** full account control — sessions · messaging/inbox/AI · groups · bulk · polls · webhooks · **Omdaa Mail (13)** · integrations · geo · profile/stats · API keys (JWT for create/revoke). Catalog: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · Plugin: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/).
+**MCP v2.4.0 (109 tools + prompts + resources):** full account control — sessions · messaging/inbox/AI · groups · bulk · polls · webhooks · **Omdaa Mail (13)** · integrations · geo · profile/stats · API keys (JWT for create/revoke). Catalog: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · Plugin: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/) · [LobeHub listing](https://lobehub.com/mcp/omdaapi-omdaa-sdk).
 
 ---
 
@@ -115,7 +116,7 @@ All packages share the **same REST API** — messages, sessions, webhooks, templ
 ### Node.js
 
 ```javascript
-const { OmdaaClient, OmdaaError } = require('omdaa-api-client');
+const { OmdaaClient, OmdaaError } = require('@omdaafreeapi/omdaa-api-client');
 
 const client = new OmdaaClient({ apiKey: 'YOUR_API_KEY' });
 
@@ -230,6 +231,26 @@ omdaa-sdk/
 | [GitHub — omdaa-sdk](https://github.com/omdaapi/omdaa-sdk) | This repo |
 | [GitHub — n8n node](https://github.com/omdaapi/n8n-nodes-whatsapp-omdaa) | n8n integration |
 | [Support](mailto:support@omdaa.com) | support@omdaa.com |
+
+---
+
+## Sign in with Omdaa (identity SDK)
+
+OAuth 2.1 / OIDC issuer: `https://accounts.omdaa.com`. Official **Sign in** button for partner sites (not WhatsApp REST):
+
+```html
+<script src="https://cdn.omdaa.com/sdk/signin-with-omdaa.js" async></script>
+<div class="omdaa-signin"
+     data-login-url="https://your.app/auth/omdaa/redirect"
+     data-label="Continue with Omdaa"
+     data-width="100%"></div>
+```
+
+| Resource | URL |
+|----------|-----|
+| SDK docs (deploy + attrs) | [`../../omdaa-nginx/static/sdk/README.md`](../../omdaa-nginx/static/sdk/README.md) |
+| DevPortal | https://omdaa.com/devportal/identity |
+| Version | **3.1.8** (`SDK_VERSION` in JS) |
 
 ---
 

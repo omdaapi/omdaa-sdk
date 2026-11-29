@@ -1,10 +1,10 @@
 # Omdaa MCP tool catalog
 
-**Version:** `2.3.0` · **Tools:** **109** · Endpoint: `https://omdaa.com/api/v1/mcp`
+**Version:** `2.4.0` · **Tools:** **109** · **Prompts:** **4** · **Resources:** **4** · Endpoint: `https://omdaa.com/api/v1/mcp`
 
 Generated from production tool definitions in `omdaa-main` backend (`mcp.tools.js` + `mcp.tools-ext.js`).
 
-Auth: `Authorization: Bearer <API_KEY>` (or JWT for privileged key operations).
+Auth: `Authorization: Bearer <API_KEY>` for `tools/call` (or JWT for privileged key operations). Discovery (`tools/list`, `prompts/*`, `resources/*`) is public.
 
 Destructive operations require `confirm: true`.
 

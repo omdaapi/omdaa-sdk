@@ -2,7 +2,7 @@
 
 Free forever WhatsApp + Mail MCP server for [Cursor](https://cursor.com). Link sessions, send messages, manage inbox/groups/campaigns, Omdaa Mail, webhooks, and account integrations — from the agent.
 
-**Wassenger MCP alternative** — no Enterprise plan · **MCP v2.3.0** · **109 tools** · WhatsApp + Omdaa Mail · **Secure Bearer auth**
+**Wassenger MCP alternative** — no Enterprise plan · **MCP v2.4.0** · **109 tools** + prompts/resources · WhatsApp + Omdaa Mail · **Secure Bearer auth**
 
 | Resource | Link |
 |----------|------|
@@ -52,7 +52,7 @@ Add to Cursor `mcp.json`:
 | Rule | `omdaa-whatsapp-mcp` | Guides the agent across the 109-tool catalog |
 | Skill | `send-whatsapp` | Workflows: sessions, send, inbox, groups, mail, campaigns |
 
-## Tools (v2.3.0 — 109)
+## Tools (v2.4.0 — 109)
 
 | Area | Tools (sample) |
 |------|----------------|
@@ -77,7 +77,7 @@ Destructive tools require `confirm: true`.
 
 Verified against production catalog in Omdaa backend:
 
-- MCP health payload → `mcp: 2.3.0`
+- MCP health payload → `mcp: 2.4.0`
 - Tool registry → **109** tools (`MCP_TOOLS_BASE` 61 + extension 47 + health)
 - Coverage includes Mail, Groups, Bulk, Polls, AI assist (`summarize_chat` / `suggest_reply`), session diagnostics
 

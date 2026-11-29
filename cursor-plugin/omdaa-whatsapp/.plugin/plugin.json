@@ -1,7 +1,7 @@
 {
   "name": "omdaa-whatsapp",
-  "version": "2.3.0",
-  "description": "Free forever WhatsApp + Mail MCP for Cursor — 109 tools: sessions, messaging, inbox, groups, bulk, polls, Omdaa Mail, webhooks, integrations. Secure Bearer auth.",
+  "version": "2.4.0",
+  "description": "Free forever WhatsApp + Mail MCP for Cursor — 109 tools + prompts/resources: sessions, messaging, inbox, groups, bulk, polls, Omdaa Mail, webhooks, integrations. Secure Bearer auth.",
   "author": {
     "name": "Omdaa API",
     "email": "info@omdaa.com",

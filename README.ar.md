@@ -8,6 +8,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![مجاني للأبد](https://img.shields.io/badge/التسعير-مجاني%20للأبد-10B981.svg)](https://omdaa.com)
+[![MCP Badge](https://lobehub.com/badge/mcp/omdaapi-omdaa-sdk)](https://lobehub.com/mcp/omdaapi-omdaa-sdk)
 
 ### حالة الحزم على السجلات
 
@@ -88,7 +89,7 @@ API الإنتاج: `https://omdaa.com/api/v1` · التوثيق: `https://omdaa
 }
 ```
 
-**أدوات MCP v2.3.0 (109):** تحكم كامل — جلسات · رسائل/صندوق وارد/AI · مجموعات · حملات · استطلاعات · webhooks · **Omdaa Mail (13)** · تكاملات · geo · ملف/إحصائيات · مفاتيح API. الكتالوج: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · البلجن: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/).
+**MCP v2.4.0 (109 أداة + prompts + resources):** تحكم كامل — جلسات · رسائل/صندوق وارد/AI · مجموعات · حملات · استطلاعات · webhooks · **Omdaa Mail (13)** · تكاملات · geo · ملف/إحصائيات · مفاتيح API. الكتالوج: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · البلجن: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/) · [LobeHub](https://lobehub.com/mcp/omdaapi-omdaa-sdk).
 
 ---
 
@@ -203,6 +204,26 @@ omdaa-sdk/
 ├── .github/            # CI · Dependabot · SEO
 └── DEVELOPERS.ar.md    # مميزات المنصة للمطورين
 ```
+
+---
+
+## Sign in with Omdaa (SDK الهوية)
+
+مُصدر OIDC: `https://accounts.omdaa.com`. زر الدخول الرسمي لمواقع الشركاء (ليس REST واتساب):
+
+```html
+<script src="https://cdn.omdaa.com/sdk/signin-with-omdaa.js" async></script>
+<div class="omdaa-signin"
+     data-login-url="https://your.app/auth/omdaa/redirect"
+     data-label="متابعة عبر Omdaa"
+     data-width="100%"></div>
+```
+
+| | |
+|--|--|
+| توثيق CDN والنشر | [`../../omdaa-nginx/static/sdk/README.md`](../../omdaa-nginx/static/sdk/README.md) |
+| DevPortal | https://omdaa.com/devportal/identity |
+| الإصدار | **3.1.8** |
 
 ---
 

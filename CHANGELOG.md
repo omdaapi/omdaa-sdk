@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-11-29 — MCP prompts + resources
+
+### Added
+- **MCP v2.4.0:** `prompts/list` · `prompts/get` (4 workflows) and `resources/list` · `resources/read` (4 docs URIs)
+- Public discovery without API key for `initialize` / `tools/list` / `prompts/*` / `resources/*` (LobeHub validation)
+- LobeHub ownership claim badge in README (EN/AR): [lobehub.com/mcp/omdaapi-omdaa-sdk](https://lobehub.com/mcp/omdaapi-omdaa-sdk)
+
+### Changed
+- Cursor plugin manifests bumped to **2.4.0**
+
 ## [1.2.0] - 2026-11-03 — SDK packages
 
 ### Added

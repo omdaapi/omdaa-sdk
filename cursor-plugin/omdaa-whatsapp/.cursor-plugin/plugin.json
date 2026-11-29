@@ -1,8 +1,8 @@
 {
   "name": "omdaa-whatsapp",
   "displayName": "Omdaa WhatsApp MCP",
-  "version": "2.3.0",
-  "description": "Free forever WhatsApp + Mail MCP for Cursor — 109 tools: sessions, messaging, inbox, groups, bulk, polls, Omdaa Mail, webhooks, integrations, profile. Secure Bearer auth. Wassenger MCP alternative.",
+  "version": "2.4.0",
+  "description": "Free forever WhatsApp + Mail MCP for Cursor — 109 tools + prompts/resources: sessions, messaging, inbox, groups, bulk, polls, Omdaa Mail, webhooks, integrations, profile. Secure Bearer auth. Wassenger MCP alternative.",
   "author": {
     "name": "Omdaa API",
     "email": "info@omdaa.com"
