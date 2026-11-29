@@ -1,20 +1,37 @@
 {
   "name": "@omdaa/mcp-doctor",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "Audit Streamable HTTP MCP servers — tools, prompts, resources, LobeHub-style readiness",
   "type": "module",
   "bin": {
     "omdaa-mcp-doctor": "dist/cli.js"
   },
   "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
-    "build": "tsup src/cli.ts src/index.ts --format esm",
+    "build": "tsup",
     "test": "vitest run",
     "prepublishOnly": "npm run build"
   },
   "license": "Apache-2.0",
-  "repository": "https://github.com/omdaapi/omdaa-sdk",
-  "keywords": ["mcp", "lobehub", "audit", "whatsapp", "omdaa"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omdaapi/omdaa-sdk.git",
+    "directory": "tools/mcp-doctor"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "lobehub",
+    "audit",
+    "whatsapp",
+    "omdaa"
+  ],
   "dependencies": {
     "@omdaa/mcp-audit-core": "file:../mcp-audit-core"
   },

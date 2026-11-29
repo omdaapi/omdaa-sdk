@@ -203,7 +203,7 @@ Open-source utilities for MCP publishers and WhatsApp developers — **[tools/](
 | MCP Doctor | `npx omdaa-mcp-doctor audit https://omdaa.com/api/v1/mcp` |
 | LobeHub Kit | `npx omdaa-lobehub-kit check --dir . --url https://omdaa.com/api/v1/mcp` |
 | HTTP MCP Starter | `cd tools/http-mcp-starter && npm start` |
-| WhatsApp Dev CLI | `npx omdaa-wa health` |
+| WhatsApp Dev CLI | `npx omdaa-whatsapp-dev-cli health` |
 
 All tool tests: `bash tools/run-all-tests.sh` or `make test-tools`
 

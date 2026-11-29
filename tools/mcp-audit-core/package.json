@@ -1,7 +1,6 @@
 {
   "name": "@omdaa/mcp-audit-core",
-  "version": "1.0.0",
-  "private": true,
+  "version": "1.0.2",
   "description": "Shared MCP JSON-RPC audit logic for Omdaa developer tools",
   "type": "module",
   "main": "dist/index.js",
@@ -12,15 +11,36 @@
       "import": "./dist/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
   },
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omdaapi/omdaa-sdk.git",
+    "directory": "tools/mcp-audit-core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "audit",
+    "json-rpc",
+    "omdaa"
+  ],
   "devDependencies": {
     "tsup": "^8.0.1",
     "typescript": "^5.3.3",
     "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

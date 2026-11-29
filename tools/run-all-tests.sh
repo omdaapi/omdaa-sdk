@@ -15,7 +15,18 @@ run_pkg() {
 run_pkg mcp-audit-core
 # audit-core must be built before sibling file: deps resolve
 (cd "$ROOT/mcp-audit-core" && npm run build)
-run_pkg mcp-doctor
+
+run_pkg_with_local_audit() {
+  local dir="$1"
+  echo "━━━ $dir (local @omdaa/mcp-audit-core) ━━━"
+  cd "$ROOT/$dir"
+  rm -rf node_modules package-lock.json 2>/dev/null || true
+  npm install "@omdaa/mcp-audit-core@file:../mcp-audit-core" --legacy-peer-deps --silent 2>&1 | tail -5
+  if grep -q '"build"' package.json; then npm run build; fi
+  npm test
+}
+
+run_pkg_with_local_audit mcp-doctor
 run_pkg lobehub-listing-kit
 run_pkg http-mcp-starter
 run_pkg whatsapp-dev-cli

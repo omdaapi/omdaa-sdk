@@ -1,19 +1,42 @@
 {
   "name": "@omdaa/whatsapp-dev-cli",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "CLI helpers for Omdaa API — health, MCP info, number check",
   "type": "module",
   "bin": {
     "omdaa-wa": "dist/cli.js"
   },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsup src/cli.ts --format esm",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
   },
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/omdaapi/omdaa-sdk.git",
+    "directory": "tools/whatsapp-dev-cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "whatsapp",
+    "omdaa",
+    "api",
+    "cli",
+    "mcp"
+  ],
   "devDependencies": {
     "tsup": "^8.0.1",
     "typescript": "^5.3.3",
     "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
