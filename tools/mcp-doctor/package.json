@@ -1,6 +1,6 @@
 {
   "name": "@oomdaa/mcp-doctor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Audit Streamable HTTP MCP servers — tools, prompts, resources, LobeHub-style readiness",
   "type": "module",
   "bin": {
