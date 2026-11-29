@@ -1,6 +1,6 @@
 {
   "name": "@oomdaa/mail-dev-cli",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Test IMAP/SMTP against Omdaa Mail on Contabo (mail.omdaa.com)",
   "type": "module",
   "bin": { "omdaa-mail-dev": "dist/cli.js" },

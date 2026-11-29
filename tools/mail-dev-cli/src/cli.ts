@@ -46,8 +46,14 @@ async function main() {
 
   if (cmd === 'test-reachability') {
     const imap = await testTlsReachable(imapHost, imapPort);
-    const smtp = await testTlsReachable(smtpHost, smtpPort);
-    console.log(JSON.stringify({ imap, smtp }, null, 2));
+    // Port 587 is STARTTLS (plain EHLO first); 465 is implicit TLS
+    const smtp =
+      smtpPort === 587
+        ? await testSmtpConnect(smtpHost, smtpPort)
+        : smtpPort === 465
+          ? await testTlsReachable(smtpHost, smtpPort)
+          : await testSmtpConnect(smtpHost, smtpPort);
+    console.log(JSON.stringify({ imap, smtp, note: '587=STARTTLS (EHLO), 993=IMAPS' }, null, 2));
     process.exit(imap.ok && smtp.ok ? 0 : 1);
   }
 
