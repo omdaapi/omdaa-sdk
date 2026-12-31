@@ -1,0 +1,894 @@
+{
+  "fetchedAt": "2026-12-31T04:54:01.377Z",
+  "source": "https://omdaa.net/api/openapi-inventory.json",
+  "baseUrl": "https://omdaa.com/api/v1",
+  "pathCount": 79,
+  "paths": {
+    "/mail/aliases": {
+      "get": {
+        "summary": "GET /mail/aliases",
+        "operationId": "get__mail_aliases",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "post": {
+        "summary": "POST /mail/aliases",
+        "operationId": "post__mail_aliases",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/aliases/{id}": {
+      "delete": {
+        "summary": "DELETE /mail/aliases/{id}",
+        "operationId": "delete__mail_aliases_id",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mail/aliases/{id}",
+        "operationId": "patch__mail_aliases_id",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/attachments/stage": {
+      "post": {
+        "summary": "POST /mail/attachments/stage",
+        "operationId": "post__mail_attachments_stage",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/attachments/stage/{attachmentId}": {
+      "delete": {
+        "summary": "DELETE /mail/attachments/stage/{attachmentId}",
+        "operationId": "delete__mail_attachments_stage_attachmentId",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "get": {
+        "summary": "GET /mail/attachments/stage/{attachmentId}",
+        "operationId": "get__mail_attachments_stage_attachmentId",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/compose-limits": {
+      "get": {
+        "summary": "GET /mail/compose-limits",
+        "operationId": "get__mail_compose-limits",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/contacts": {
+      "get": {
+        "summary": "GET /mail/contacts",
+        "operationId": "get__mail_contacts",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "post": {
+        "summary": "POST /mail/contacts",
+        "operationId": "post__mail_contacts",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/contacts/{id}": {
+      "delete": {
+        "summary": "DELETE /mail/contacts/{id}",
+        "operationId": "delete__mail_contacts_id",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mail/contacts/{id}",
+        "operationId": "patch__mail_contacts_id",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/contacts/{id}/avatar": {
+      "delete": {
+        "summary": "DELETE /mail/contacts/{id}/avatar",
+        "operationId": "delete__mail_contacts_id_avatar",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "post": {
+        "summary": "POST /mail/contacts/{id}/avatar",
+        "operationId": "post__mail_contacts_id_avatar",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/contacts/autocomplete": {
+      "get": {
+        "summary": "GET /mail/contacts/autocomplete",
+        "operationId": "get__mail_contacts_autocomplete",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/contacts/export": {
+      "get": {
+        "summary": "GET /mail/contacts/export",
+        "operationId": "get__mail_contacts_export",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/contacts/import": {
+      "post": {
+        "summary": "POST /mail/contacts/import",
+        "operationId": "post__mail_contacts_import",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/draft": {
+      "post": {
+        "summary": "POST /mail/draft",
+        "operationId": "post__mail_draft",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/drafts/autosave": {
+      "post": {
+        "summary": "POST /mail/drafts/autosave",
+        "operationId": "post__mail_drafts_autosave",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/drafts/autosave/{clientDraftId}": {
+      "get": {
+        "summary": "GET /mail/drafts/autosave/{clientDraftId}",
+        "operationId": "get__mail_drafts_autosave_clientDraftId",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/drive/items": {
+      "get": {
+        "summary": "GET /mail/drive/items",
+        "operationId": "get__mail_drive_items",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/export/messages": {
+      "post": {
+        "summary": "POST /mail/export/messages",
+        "operationId": "post__mail_export_messages",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/filters": {
+      "get": {
+        "summary": "GET /mail/filters",
+        "operationId": "get__mail_filters",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "post": {
+        "summary": "POST /mail/filters",
+        "operationId": "post__mail_filters",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/filters/{id}": {
+      "delete": {
+        "summary": "DELETE /mail/filters/{id}",
+        "operationId": "delete__mail_filters_id",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mail/filters/{id}",
+        "operationId": "patch__mail_filters_id",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/filters/reorder": {
+      "post": {
+        "summary": "POST /mail/filters/reorder",
+        "operationId": "post__mail_filters_reorder",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/folders": {
+      "get": {
+        "summary": "GET /mail/folders",
+        "operationId": "get__mail_folders",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/folders/empty-trash": {
+      "post": {
+        "summary": "POST /mail/folders/empty-trash",
+        "operationId": "post__mail_folders_empty-trash",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/forwarding": {
+      "get": {
+        "summary": "GET /mail/forwarding",
+        "operationId": "get__mail_forwarding",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mail/forwarding",
+        "operationId": "patch__mail_forwarding",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/cache/clear": {
+      "post": {
+        "summary": "POST /mail/identity/cache/clear",
+        "operationId": "post__mail_identity_cache_clear",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/google/callback": {
+      "get": {
+        "summary": "GET /mail/identity/google/callback",
+        "operationId": "get__mail_identity_google_callback",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/google/connect": {
+      "get": {
+        "summary": "GET /mail/identity/google/connect",
+        "operationId": "get__mail_identity_google_connect",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/google/disconnect": {
+      "post": {
+        "summary": "POST /mail/identity/google/disconnect",
+        "operationId": "post__mail_identity_google_disconnect",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/google/status": {
+      "get": {
+        "summary": "GET /mail/identity/google/status",
+        "operationId": "get__mail_identity_google_status",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/override": {
+      "post": {
+        "summary": "POST /mail/identity/override",
+        "operationId": "post__mail_identity_override",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/override/{email}": {
+      "delete": {
+        "summary": "DELETE /mail/identity/override/{email}",
+        "operationId": "delete__mail_identity_override_email",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/prefs": {
+      "get": {
+        "summary": "GET /mail/identity/prefs",
+        "operationId": "get__mail_identity_prefs",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mail/identity/prefs",
+        "operationId": "patch__mail_identity_prefs",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/public-avatars": {
+      "post": {
+        "summary": "POST /mail/identity/public-avatars",
+        "operationId": "post__mail_identity_public-avatars",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/resolve": {
+      "post": {
+        "summary": "POST /mail/identity/resolve",
+        "operationId": "post__mail_identity_resolve",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/identity/sender-avatars/{ref}": {
+      "get": {
+        "summary": "GET /mail/identity/sender-avatars/{ref}",
+        "operationId": "get__mail_identity_sender-avatars_ref",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/labels": {
+      "get": {
+        "summary": "GET /mail/labels",
+        "operationId": "get__mail_labels",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "post": {
+        "summary": "POST /mail/labels",
+        "operationId": "post__mail_labels",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/labels/{labelId}": {
+      "delete": {
+        "summary": "DELETE /mail/labels/{labelId}",
+        "operationId": "delete__mail_labels_labelId",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mail/labels/{labelId}",
+        "operationId": "patch__mail_labels_labelId",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/link-check": {
+      "get": {
+        "summary": "GET /mail/link-check",
+        "operationId": "get__mail_link-check",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages": {
+      "get": {
+        "summary": "GET /mail/messages",
+        "operationId": "get__mail_messages",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}": {
+      "delete": {
+        "summary": "DELETE /mail/messages/{uid}",
+        "operationId": "delete__mail_messages_uid",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "get": {
+        "summary": "GET /mail/messages/{uid}",
+        "operationId": "get__mail_messages_uid",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}/attachment/{index}": {
+      "get": {
+        "summary": "GET /mail/messages/{uid}/attachment/{index}",
+        "operationId": "get__mail_messages_uid_attachment_index",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}/attachment/{index}/save-to-drive": {
+      "post": {
+        "summary": "POST /mail/messages/{uid}/attachment/{index}/save-to-drive",
+        "operationId": "post__mail_messages_uid_attachment_index_save-to-drive",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}/export": {
+      "get": {
+        "summary": "GET /mail/messages/{uid}/export",
+        "operationId": "get__mail_messages_uid_export",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}/move": {
+      "patch": {
+        "summary": "PATCH /mail/messages/{uid}/move",
+        "operationId": "patch__mail_messages_uid_move",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}/raw": {
+      "get": {
+        "summary": "GET /mail/messages/{uid}/raw",
+        "operationId": "get__mail_messages_uid_raw",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}/seen": {
+      "patch": {
+        "summary": "PATCH /mail/messages/{uid}/seen",
+        "operationId": "patch__mail_messages_uid_seen",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}/snooze": {
+      "post": {
+        "summary": "POST /mail/messages/{uid}/snooze",
+        "operationId": "post__mail_messages_uid_snooze",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}/starred": {
+      "patch": {
+        "summary": "PATCH /mail/messages/{uid}/starred",
+        "operationId": "patch__mail_messages_uid_starred",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/{uid}/unsubscribe": {
+      "post": {
+        "summary": "POST /mail/messages/{uid}/unsubscribe",
+        "operationId": "post__mail_messages_uid_unsubscribe",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/bulk": {
+      "post": {
+        "summary": "POST /mail/messages/bulk",
+        "operationId": "post__mail_messages_bulk",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/import": {
+      "post": {
+        "summary": "POST /mail/messages/import",
+        "operationId": "post__mail_messages_import",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/messages/labels": {
+      "post": {
+        "summary": "POST /mail/messages/labels",
+        "operationId": "post__mail_messages_labels",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/outbound": {
+      "get": {
+        "summary": "GET /mail/outbound",
+        "operationId": "get__mail_outbound",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/outbound/{jobId}": {
+      "delete": {
+        "summary": "DELETE /mail/outbound/{jobId}",
+        "operationId": "delete__mail_outbound_jobId",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "get": {
+        "summary": "GET /mail/outbound/{jobId}",
+        "operationId": "get__mail_outbound_jobId",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/push-watch": {
+      "post": {
+        "summary": "POST /mail/push-watch",
+        "operationId": "post__mail_push-watch",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/push/stop-device": {
+      "post": {
+        "summary": "POST /mail/push/stop-device",
+        "operationId": "post__mail_push_stop-device",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/saved-searches": {
+      "get": {
+        "summary": "GET /mail/saved-searches",
+        "operationId": "get__mail_saved-searches",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "post": {
+        "summary": "POST /mail/saved-searches",
+        "operationId": "post__mail_saved-searches",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/saved-searches/{id}": {
+      "delete": {
+        "summary": "DELETE /mail/saved-searches/{id}",
+        "operationId": "delete__mail_saved-searches_id",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mail/saved-searches/{id}",
+        "operationId": "patch__mail_saved-searches_id",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/security": {
+      "get": {
+        "summary": "GET /mail/security",
+        "operationId": "get__mail_security",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/security/revoke": {
+      "post": {
+        "summary": "POST /mail/security/revoke",
+        "operationId": "post__mail_security_revoke",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/send": {
+      "post": {
+        "summary": "Send an email via Omdaa Mail",
+        "operationId": "post__mail_send",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/send-quota": {
+      "get": {
+        "summary": "GET /mail/send-quota",
+        "operationId": "get__mail_send-quota",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/settings/remote-images": {
+      "delete": {
+        "summary": "DELETE /mail/settings/remote-images",
+        "operationId": "delete__mail_settings_remote-images",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "get": {
+        "summary": "GET /mail/settings/remote-images",
+        "operationId": "get__mail_settings_remote-images",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "post": {
+        "summary": "POST /mail/settings/remote-images",
+        "operationId": "post__mail_settings_remote-images",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/sieve/capabilities": {
+      "get": {
+        "summary": "GET /mail/sieve/capabilities",
+        "operationId": "get__mail_sieve_capabilities",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/sieve/scripts": {
+      "get": {
+        "summary": "GET /mail/sieve/scripts",
+        "operationId": "get__mail_sieve_scripts",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/signatures": {
+      "get": {
+        "summary": "GET /mail/signatures",
+        "operationId": "get__mail_signatures",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "post": {
+        "summary": "POST /mail/signatures",
+        "operationId": "post__mail_signatures",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/signatures/{id}": {
+      "delete": {
+        "summary": "DELETE /mail/signatures/{id}",
+        "operationId": "delete__mail_signatures_id",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mail/signatures/{id}",
+        "operationId": "patch__mail_signatures_id",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/storage": {
+      "get": {
+        "summary": "GET /mail/storage",
+        "operationId": "get__mail_storage",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/storage/largest": {
+      "get": {
+        "summary": "GET /mail/storage/largest",
+        "operationId": "get__mail_storage_largest",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/threads/{threadId}/mute": {
+      "delete": {
+        "summary": "DELETE /mail/threads/{threadId}/mute",
+        "operationId": "delete__mail_threads_threadId_mute",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "post": {
+        "summary": "POST /mail/threads/{threadId}/mute",
+        "operationId": "post__mail_threads_threadId_mute",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mail/vacation": {
+      "get": {
+        "summary": "GET /mail/vacation",
+        "operationId": "get__mail_vacation",
+        "tags": [
+          "Mail"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mail/vacation",
+        "operationId": "patch__mail_vacation",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/mailboxes/": {
+      "get": {
+        "summary": "GET /mailboxes/",
+        "operationId": "get__mailboxes_",
+        "tags": [
+          "Mailboxes"
+        ]
+      },
+      "post": {
+        "summary": "Create a new Omdaa Mail or workspace mailbox",
+        "operationId": "post__mailboxes_",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailboxes/{id}": {
+      "delete": {
+        "summary": "DELETE /mailboxes/{id}",
+        "operationId": "delete__mailboxes_id",
+        "tags": [
+          "Mailboxes"
+        ]
+      },
+      "patch": {
+        "summary": "PATCH /mailboxes/{id}",
+        "operationId": "patch__mailboxes_id",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailboxes/{id}/app-password": {
+      "post": {
+        "summary": "POST /mailboxes/{id}/app-password",
+        "operationId": "post__mailboxes_id_app-password",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailboxes/{id}/app-password/{pwId}": {
+      "delete": {
+        "summary": "DELETE /mailboxes/{id}/app-password/{pwId}",
+        "operationId": "delete__mailboxes_id_app-password_pwId",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailboxes/{id}/avatar": {
+      "delete": {
+        "summary": "DELETE /mailboxes/{id}/avatar",
+        "operationId": "delete__mailboxes_id_avatar",
+        "tags": [
+          "Mailboxes"
+        ]
+      },
+      "get": {
+        "summary": "GET /mailboxes/{id}/avatar",
+        "operationId": "get__mailboxes_id_avatar",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailboxes/{id}/avatar/upload": {
+      "post": {
+        "summary": "POST /mailboxes/{id}/avatar/upload",
+        "operationId": "post__mailboxes_id_avatar_upload",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailboxes/{id}/credentials": {
+      "get": {
+        "summary": "GET /mailboxes/{id}/credentials",
+        "operationId": "get__mailboxes_id_credentials",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailboxes/{id}/password": {
+      "patch": {
+        "summary": "PATCH /mailboxes/{id}/password",
+        "operationId": "patch__mailboxes_id_password",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailboxes/{id}/retry-provisioning": {
+      "post": {
+        "summary": "POST /mailboxes/{id}/retry-provisioning",
+        "operationId": "post__mailboxes_id_retry-provisioning",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailboxes/check-availability": {
+      "get": {
+        "summary": "GET /mailboxes/check-availability",
+        "operationId": "get__mailboxes_check-availability",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    }
+  }
+}

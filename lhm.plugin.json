@@ -1,6 +1,6 @@
 {
   "cloudEndpoint": "https://omdaa.com/api/v1/mcp",
-  "description": "Official Omdaa WhatsApp + Mail MCP (109 tools). Free forever. Sessions, messaging, groups, bulk, webhooks, Omdaa Mail, integrations. Wassenger MCP alternative. Auth: Authorization Bearer OMDAA_API_KEY.",
+  "description": "Official Omdaa WhatsApp + Mail MCP (138 tools). Free forever. Protocol 2025-06-18. Auth: Authorization Bearer OMDAA_API_KEY.",
   "identifier": "omdaapi-omdaa-sdk",
   "name": "Omdaa API — Free Forever WhatsApp + Mail MCP",
   "prompts": [
@@ -1067,7 +1067,7 @@
     },
     {
       "name": "list_mailboxes",
-      "description": "List free Omdaa Mail mailboxes for the account (up to 5 lifetime). Returns used/limit, domains, and webmail URL.",
+      "description": "List Omdaa Mail mailboxes for the account (personal cap typically 25/account on @omdaa.com/@omdaa.net — separate from Workspace org limits). Returns used/limit, domains, and webmail URL. Use workspace_get_mail_summary for org domain/mailbox caps (25/25/5).",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -1275,8 +1275,16 @@
       }
     },
     {
+      "name": "mail_get_send_quota",
+      "description": "Account-wide outbound mail send quota (rolling 60 minutes). Shared across all mailboxes, API and MCP.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
       "name": "send_mail",
-      "description": "Send email from an Omdaa Mail mailbox via SMTP. Rate limited per account. Requires to + subject + text or html.",
+      "description": "Send email from an Omdaa Mail mailbox. Account-wide limit: 100 logical sends/hour (rolling). Requires to + subject + text or html.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1309,6 +1317,47 @@
             "description": "Optional display name"
           },
           "replyTo": {
+            "type": "string"
+          },
+          "scheduledAt": {
+            "type": "string",
+            "description": "ISO datetime for scheduled send (quota at delivery time)"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "description": "Optional dedupe key for retries"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "mail_send_message",
+      "description": "Alias of send_mail — same account-wide 100/hour quota.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "html": {
+            "type": "string"
+          },
+          "scheduledAt": {
+            "type": "string"
+          },
+          "idempotencyKey": {
             "type": "string"
           }
         },
@@ -1360,6 +1409,514 @@
         },
         "required": [
           "uid"
+        ]
+      }
+    },
+    {
+      "name": "mail_list_scheduled",
+      "description": "List scheduled outbound mail jobs for the authenticated account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "page": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "mail_cancel_scheduled",
+      "description": "Cancel a pending scheduled send job owned by the user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "jobId"
+        ]
+      }
+    },
+    {
+      "name": "mail_reply_message",
+      "description": "Reply to a message by UID (uses shared 100/hour send quota).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "number"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "html": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid"
+        ]
+      }
+    },
+    {
+      "name": "mail_forward_message",
+      "description": "Forward a message by UID to new recipients (shared quota).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "number"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "cc": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "html": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "mail_list_aliases",
+      "description": "List Sieve aliases for a mailbox (does not create separate send quota).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "mail_create_alias",
+      "description": "Create a mailbox alias (localPart@domain).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "localPart": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "localPart"
+        ]
+      }
+    },
+    {
+      "name": "mail_patch_alias",
+      "description": "Enable or disable an alias by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "aliasId": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "aliasId",
+          "enabled"
+        ]
+      }
+    },
+    {
+      "name": "mail_delete_alias",
+      "description": "Delete a mailbox alias.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "aliasId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "aliasId"
+        ]
+      }
+    },
+    {
+      "name": "mail_get_forwarding",
+      "description": "Get Sieve forwarding settings for a mailbox.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "mail_update_forwarding",
+      "description": "Update forwarding destinations (redirect via Sieve).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "destinations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keepLocalCopy": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "mail_stage_attachment",
+      "description": "Stage an outbound mail attachment for send_mail (base64 or https contentUrl). Returns attachmentId for stagedAttachmentIds.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "contentBase64": {
+            "type": "string",
+            "description": "Raw base64 or data: URL"
+          },
+          "contentUrl": {
+            "type": "string",
+            "description": "HTTPS URL to download (size limits apply)"
+          },
+          "contentType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mailboxId",
+          "filename"
+        ]
+      }
+    },
+    {
+      "name": "mail_discard_staged_attachment",
+      "description": "Remove a staged attachment before send (frees staging quota).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "attachmentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attachmentId"
+        ]
+      }
+    },
+    {
+      "name": "mail_get_staged_attachment",
+      "description": "Metadata for a staged outbound attachment (after mail_stage_attachment).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "attachmentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attachmentId"
+        ]
+      }
+    },
+    {
+      "name": "patch_mailbox",
+      "description": "Update mailbox display name and optional push notification settings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "pushWatchEnabled": {
+            "type": "boolean"
+          },
+          "pushNotifyHidePreview": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mailboxId"
+        ]
+      }
+    },
+    {
+      "name": "retry_mailbox_provisioning",
+      "description": "Retry docker-mailserver provisioning for pending/failed mailboxes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mailboxId"
+        ]
+      }
+    },
+    {
+      "name": "delete_mailbox_app_password",
+      "description": "Revoke a named mailbox app password entry (rotates server password if active).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mailboxId": {
+            "type": "string"
+          },
+          "appPasswordId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mailboxId",
+          "appPasswordId"
+        ]
+      }
+    },
+    {
+      "name": "workspace_get_mail_summary",
+      "description": "Mail workspace summary: domains, limits (25/25/5), verification.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "account_get_profile",
+      "description": "Current authenticated user profile (no secrets).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "support_list_tickets",
+      "description": "List support tickets for the authenticated user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "support_get_ticket",
+      "description": "Get a support ticket and messages (owner only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticketId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticketId"
+        ]
+      }
+    },
+    {
+      "name": "support_create_ticket",
+      "description": "Open a new support ticket.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "support_reply_ticket",
+      "description": "Reply to an existing support ticket (owner only).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticketId": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticketId",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "support_update_ticket_status",
+      "description": "Update support ticket status (owner only). Use closed to resolve.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ticketId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "open | in_progress | waiting_for_user | closed"
+          }
+        },
+        "required": [
+          "ticketId",
+          "status"
+        ]
+      }
+    },
+    {
+      "name": "update_geo_link",
+      "description": "Update an owned Geo tracking link (title, destination, active flag, etc.).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "destinationUrl": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "expiresAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "linkId"
+        ]
+      }
+    },
+    {
+      "name": "get_geo_stats",
+      "description": "Account-wide Geo link analytics summary (clicks, consents, active sessions).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_geo_link_analytics",
+      "description": "Per-link Geo analytics (sessions by day, status breakdown, recent sessions).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string"
+          },
+          "days": {
+            "type": "number",
+            "description": "1–90, default 7"
+          }
+        },
+        "required": [
+          "linkId"
+        ]
+      }
+    },
+    {
+      "name": "get_geo_link_sessions",
+      "description": "Paginated tracking sessions for a Geo link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "linkId": {
+            "type": "string"
+          },
+          "page": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "linkId"
         ]
       }
     },
@@ -2452,7 +3009,7 @@
       }
     }
   ],
-  "version": "2.4.1",
+  "version": "2.5.0",
   "homepage": "https://omdaa.com/mcp",
   "author": "Omdaa API",
   "authorUrl": "https://github.com/omdaapi",

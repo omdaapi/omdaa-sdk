@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-31 — MCP catalog sync & Omdaa Mail docs (repository)
+
+### Added
+- **MCP snapshots** in `docs/mcp/` and generated [`docs/MCP-TOOLS.md`](docs/MCP-TOOLS.md) for **138 tools** (production MCP **2.5.0**).
+- **Omdaa Mail** documentation tree [`docs/mail/`](docs/mail/) (EN + AR) with REST inventory (`rest-inventory.json`, 79 paths).
+- **Mail examples** under [`examples/mail/`](examples/mail/) (Node, Python, PHP, Go, Laravel snippet, MCP quota).
+- Maintainer scripts: `scripts/fetch-mcp-catalog.mjs`, `generate-mcp-tools-doc.mjs`, `validate-mcp-catalog.mjs`, `generate-mail-inventory.mjs`, `update-lhm-manifest.mjs`.
+- Developer guides: [`docs/developer/`](docs/developer/), service map [`docs/services/SERVICE_COVERAGE.md`](docs/services/SERVICE_COVERAGE.md).
+
+### Changed
+- Cursor plugin, marketplace metadata, `lhm.plugin.json`, README, DEVELOPERS aligned to **MCP 2.5.0** / **138 tools**.
+- CI: documentation & MCP catalog validation workflow.
+
 ## [2.4.0] - 2026-11-29 — MCP prompts + resources
 
 ### Added

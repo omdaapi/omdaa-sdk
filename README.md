@@ -51,7 +51,7 @@ This repository is the **official developer hub** for Omdaa:
 | Webhooks | Unlimited |
 | Omdaa AI (Groq / OpenRouter) | Unlimited |
 | API keys & dashboard | Free |
-| MCP server for Cursor (109 tools) | Free |
+| MCP server for Cursor (138 tools) | Free |
 | Omdaa Mail via MCP | Free |
 | Groups · bulk · polls · AI assist | Free |
 
@@ -90,7 +90,7 @@ Connect WhatsApp to **Cursor** with one click — send messages, verify numbers,
 }
 ```
 
-**MCP v2.4.0 (109 tools + prompts + resources):** full account control — sessions · messaging/inbox/AI · groups · bulk · polls · webhooks · **Omdaa Mail (13)** · integrations · geo · profile/stats · API keys (JWT for create/revoke). Catalog: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · Plugin: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/) · [LobeHub listing](https://lobehub.com/mcp/omdaapi-omdaa-sdk).
+**MCP v2.5.0 (138 tools + 4 prompts + 6 resources):** full account control — sessions · messaging/inbox/AI · groups · bulk · polls · webhooks · **Omdaa Mail (32 MCP tools)** · support · geo · integrations · profile/stats · API keys (JWT for create/revoke). Catalog: [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md) · Mail guide: [docs/mail/README.md](docs/mail/README.md) · Plugin: [cursor-plugin/omdaa-whatsapp](cursor-plugin/omdaa-whatsapp/) · [LobeHub listing](https://lobehub.com/mcp/omdaapi-omdaa-sdk).
 
 ---
 

@@ -1,0 +1,45 @@
+name: Docs & MCP validate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  mcp-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Internal MCP snapshot consistency
+        run: SKIP_MCP_LIVE=1 node scripts/validate-mcp-catalog.mjs
+      - name: Compare committed catalog vs production (read-only)
+        run: node scripts/validate-mcp-catalog.mjs
+
+  mail-inventory-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Validate mail REST inventory JSON
+        run: node -e "const j=require('./docs/mail/rest-inventory.json'); if(!j.pathCount||!j.paths) process.exit(1);"
+
+  mail-examples-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Install omdaa-js for examples
+        run: cd packages/omdaa-js && npm ci && npm run build
+      - name: Mail examples exit 1 without env
+        run: |
+          (node examples/mail/send-text.js; test $? -eq 1) || exit 1
+          (node examples/mail/list-mailboxes.js; test $? -eq 1) || exit 1
+          (node examples/mail/check-quota.mcp.js; test $? -eq 1) || exit 1
