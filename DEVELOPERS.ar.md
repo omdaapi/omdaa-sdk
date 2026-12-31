@@ -42,7 +42,7 @@
 - **التوثيق:** [omdaa.net/guides/mcp-ar.html](https://omdaa.net/guides/mcp-ar.html)
 - **الصفحة:** [omdaa.com/mcp](https://omdaa.com/mcp)
 
-**مجالات الأدوات:** جلسات (17) · رسائل/وارد/AI (34) · وسائط/أزرار · استطلاعات · مجموعات (7) · حملات (4) · webhooks (7) · Omdaa Mail (13) · تكاملات · geo · حساب · مفاتيح API.
+**مجالات الأدوات:** راجع [ملخص المجالات](docs/MCP-TOOLS.md#summary-by-area) في `docs/MCP-TOOLS.md` (MCP **2.5.0**، **138** أداة — منها **32** أداة بريد).
 
 ---
 

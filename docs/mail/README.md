@@ -6,6 +6,7 @@ This guide documents **what is publicly available** as of the committed inventor
 
 - [`rest-inventory.json`](rest-inventory.json) — **79** REST paths under `/mail` and `/mailboxes` (from [OpenAPI inventory](https://omdaa.net/api/openapi-inventory.json), read-only).
 - [`../mcp/catalog.tools.json`](../mcp/catalog.tools.json) — MCP tool schemas for mail operations.
+- [`REST_COVERAGE.md`](REST_COVERAGE.md) — per-route matrix (**79** paths / all HTTP methods).
 
 For product overview see [omdaa.com](https://omdaa.com) and [omdaa.net Omdaa Mail](https://omdaa.net/).
 

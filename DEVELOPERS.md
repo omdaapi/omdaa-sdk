@@ -42,7 +42,7 @@ Free HTTP MCP server **v2.5.0** — alternative to paid Wassenger MCP. **Secure 
 - **Docs:** [omdaa.net/guides/mcp-en.html](https://omdaa.net/guides/mcp-en.html)
 - **Landing:** [omdaa.com/mcp](https://omdaa.com/mcp)
 
-**Tool areas:** sessions (17) · messaging/inbox/AI (34) · media/buttons/status · polls · groups (7) · bulk (4) · webhooks (7) · Omdaa Mail (13) · integrations · geo · account · API keys.
+**Tool areas:** see the generated [Summary by area](docs/MCP-TOOLS.md#summary-by-area) in `docs/MCP-TOOLS.md` (MCP **2.5.0**, **138** tools — including **32** mail MCP tools).
 
 ---
 
