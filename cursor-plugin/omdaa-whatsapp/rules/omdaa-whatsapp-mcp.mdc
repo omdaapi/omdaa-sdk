@@ -1,26 +1,15 @@
 ---
-description: Use Omdaa WhatsApp + Mail MCP v2.3 tools (109) for full account control
+description: Use Omdaa WhatsApp + Mail MCP v2.5 tools (138) for full account control
 globs:
 alwaysApply: false
 ---
 
-# Omdaa WhatsApp MCP (v2.3 — 109 tools)
+# Omdaa WhatsApp MCP (v2.5.0 — 138 tools)
 
-When the user asks about WhatsApp, Omdaa Mail, sessions, QR, messaging, groups, campaigns, webhooks, profile, integrations, geo links, or account stats:
-
-1. Use the `omdaa` MCP server with `Authorization: Bearer YOUR_API_KEY` (https://omdaa.com/dashboard/api-keys).
-2. Prefer the live catalog (109 tools). Highlights:
-   - **Sessions (17):** `list_sessions`, `create_session`, `get_qr`, `regenerate_qr`, `get_session_status`, `restart_session`, `pause_session`, `logout_session`, `delete_session`, `set_proxy`, `get_session_diagnostics`, …
-   - **Messaging / inbox / AI (34+):** `send_text_message`, `send_media`, `send_buttons`, `list_chats`, `get_messages`, `schedule_message`, `send_from_template`, `summarize_chat`, `suggest_reply`, …
-   - **Groups (7):** `list_groups`, `create_group`, `send_group_message`, `add_group_participants`, …
-   - **Bulk (4):** `create_bulk_campaign`, `get_bulk_job_status`, `pause_bulk_job`, `resume_bulk_job`
-   - **Polls (2):** `send_poll`, `get_poll_results`
-   - **Webhooks (7):** `get_webhook_config`, `set_webhook`, `test_webhook`, `replay_webhook_delivery`, …
-   - **Omdaa Mail (13):** `list_mailboxes`, `create_mailbox`, `send_mail`, `list_mail_messages`, …
-   - **Integrations / Geo / Account / API keys:** Omdaa AI, n8n, Free API, geo links, profile, `get_health`, `list_api_keys` (mutations JWT-only)
-3. Full names: see repo `docs/MCP-TOOLS.md` or `GET https://omdaa.com/api/v1/mcp/info`.
-4. Sending requires a connected `sessionId` — `create_session` + `get_qr` or dashboard QR first.
-5. Destructive tools need `confirm: true` (`delete_session`, `remove_webhook`, `delete_geo_link`, `revoke_api_key`, `delete_mailbox`, …).
-6. Omdaa is **free forever** — https://omdaa.com/mcp · docs https://omdaa.net/guides/mcp-en.html
-
-Never invent API keys. Never put secrets in URLs. If missing, send the user to https://omdaa.com/dashboard/api-keys.
+1. Endpoint: `https://omdaa.com/api/v1/mcp` with `Authorization: Bearer ${OMDAA_API_KEY}`.
+2. Prefer the live catalog in repo `docs/MCP-TOOLS.md` (138 tools). Highlights:
+   - WhatsApp sessions, messaging, inbox, groups, bulk, webhooks
+   - **Omdaa Mail (32 tools)** — see `docs/mail/`
+   - Support tickets (`support_*`), geo links, integrations
+3. Destructive calls need `confirm: true`. API key mutations need JWT.
+4. Discovery without key: `GET /api/v1/mcp/info`, `tools/list`.

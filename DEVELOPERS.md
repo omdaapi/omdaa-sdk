@@ -31,12 +31,13 @@ All libraries expose the **same API resources**: messages, sessions, webhooks, t
 
 ## Cursor MCP (WhatsApp in Cursor)
 
-Free HTTP MCP server **v2.3** — alternative to paid Wassenger MCP. **Secure Bearer auth** (no API key in URL). Full account control (**109 tools** — WhatsApp + Omdaa Mail + groups/bulk/polls/AI assist).
+Free HTTP MCP server **v2.5.0** — alternative to paid Wassenger MCP. **Secure Bearer auth** (no API key in URL). Full account control (**138 tools** — WhatsApp + **32 Omdaa Mail** tools + support + geo + groups/bulk/polls/AI assist).
 
 - **Cursor Directory:** [cursor.directory/plugins/omdaa-api](https://cursor.directory/plugins/omdaa-api) (Rule + MCP + Skill)
 - **Endpoint:** `POST https://omdaa.com/api/v1/mcp` with header `Authorization: Bearer YOUR_API_KEY`
 - **Discovery:** `GET https://omdaa.com/api/v1/mcp/info`
-- **Plugin:** [cursor-plugin/omdaa-whatsapp/](cursor-plugin/omdaa-whatsapp/) (**v2.3.0**)
+- **Plugin:** [cursor-plugin/omdaa-whatsapp/](cursor-plugin/omdaa-whatsapp/) (**v2.5.0**)
+- **Mail docs:** [docs/mail/README.md](docs/mail/README.md)
 - **Tool catalog:** [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md)
 - **Docs:** [omdaa.net/guides/mcp-en.html](https://omdaa.net/guides/mcp-en.html)
 - **Landing:** [omdaa.com/mcp](https://omdaa.com/mcp)

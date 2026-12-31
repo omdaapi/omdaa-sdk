@@ -1,7 +1,16 @@
 # Omdaa SDK - Run tests and build from repo root
 # Usage: make test | make test-js | make test-php | make test-python | make test-go | make build
 
-.PHONY: test test-js test-php test-python test-go build install test-tools
+.PHONY: test test-js test-php test-python test-go build install test-tools validate-mcp sync-mcp-catalog
+
+validate-mcp:
+	@node scripts/validate-mcp-catalog.mjs
+
+sync-mcp-catalog:
+	@node scripts/fetch-mcp-catalog.mjs
+	@node scripts/generate-mcp-tools-doc.mjs
+	@node scripts/generate-mail-inventory.mjs
+	@node scripts/update-lhm-manifest.mjs
 
 test-tools:
 	@bash tools/run-all-tests.sh

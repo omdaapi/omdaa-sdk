@@ -31,12 +31,13 @@
 
 ## Cursor MCP (واتساب داخل Cursor)
 
-خادم MCP HTTP مجاني **v2.3** — بديل لـ Wassenger MCP المدفوع. **مصادقة Bearer آمنة** (بدون مفتاح في الرابط). تحكم كامل (**109 أداة** — واتساب + Omdaa Mail + مجموعات/حملات/استطلاعات/AI).
+خادم MCP HTTP مجاني **v2.5.0** — بديل لـ Wassenger MCP المدفوع. **مصادقة Bearer آمنة** (بدون مفتاح في الرابط). تحكم كامل (**138 أداة** — واتساب + **32 أداة بريد** + دعم + geo + مجموعات/حملات/استطلاعات/AI).
 
 - **Cursor Directory:** [cursor.directory/plugins/omdaa-api](https://cursor.directory/plugins/omdaa-api) (Rule + MCP + Skill)
 - **نقطة النهاية:** `POST https://omdaa.com/api/v1/mcp` مع header `Authorization: Bearer YOUR_API_KEY`
 - **الاكتشاف:** `GET https://omdaa.com/api/v1/mcp/info`
-- **الإضافة:** [cursor-plugin/omdaa-whatsapp/](cursor-plugin/omdaa-whatsapp/) (**v2.3.0**)
+- **الإضافة:** [cursor-plugin/omdaa-whatsapp/](cursor-plugin/omdaa-whatsapp/) (**v2.5.0**)
+- **توثيق البريد:** [docs/mail/README.ar.md](docs/mail/README.ar.md)
 - **كتالوج الأدوات:** [docs/MCP-TOOLS.md](docs/MCP-TOOLS.md)
 - **التوثيق:** [omdaa.net/guides/mcp-ar.html](https://omdaa.net/guides/mcp-ar.html)
 - **الصفحة:** [omdaa.com/mcp](https://omdaa.com/mcp)

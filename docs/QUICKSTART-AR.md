@@ -18,9 +18,11 @@
 
 | اللغة | الأمر |
 |--------|--------|
-| Node.js | `npm install omdaa-api-client` |
+| Node.js | `npm install @omdaafreeapi/omdaa-api-client` |
 | PHP | `composer require omdaa/omdaa-php` |
 | Python | `pip install omdaa-api-client` |
+| Go | `go get github.com/omdaapi/omdaa-sdk/packages/omdaa-go@v1.1.1` |
+| Laravel | `composer require omdaa/omdaa-laravel` |
 
 ---
 

@@ -2,7 +2,7 @@
 
 Free forever WhatsApp + Mail MCP server for [Cursor](https://cursor.com). Link sessions, send messages, manage inbox/groups/campaigns, Omdaa Mail, webhooks, and account integrations — from the agent.
 
-**Wassenger MCP alternative** — no Enterprise plan · **MCP v2.4.0** · **109 tools** + prompts/resources · WhatsApp + Omdaa Mail · **Secure Bearer auth**
+**Wassenger MCP alternative** — no Enterprise plan · **MCP v2.5.0** · **138 tools** · 4 prompts · 6 resources · WhatsApp + Omdaa Mail · **Bearer auth**
 
 | Resource | Link |
 |----------|------|
@@ -49,37 +49,34 @@ Add to Cursor `mcp.json`:
 | Type | Name | Description |
 |------|------|-------------|
 | MCP Server | `omdaa` | Streamable HTTP MCP → `https://omdaa.com/api/v1/mcp` |
-| Rule | `omdaa-whatsapp-mcp` | Guides the agent across the 109-tool catalog |
+| Rule | `omdaa-whatsapp-mcp` | Guides the agent across the 138-tool catalog |
 | Skill | `send-whatsapp` | Workflows: sessions, send, inbox, groups, mail, campaigns |
 
-## Tools (v2.4.0 — 109)
+## Tools (v2.5.0 — 138)
 
-| Area | Tools (sample) |
-|------|----------------|
-| Sessions & connection (17) | `list_sessions` · `create_session` · `get_qr` · `regenerate_qr` · `get_session_status` · `restart_session` · `set_proxy` · `get_session_diagnostics` · … |
-| Messaging, inbox & AI (34) | `send_text_message` · `list_chats` · `get_messages` · `schedule_message` · `send_from_template` · `summarize_chat` · `suggest_reply` · … |
-| Media, buttons & status (4) | `send_media` · `send_buttons` · `check_whatsapp_number` · `send_whatsapp_status` |
-| Polls (2) | `send_poll` · `get_poll_results` |
-| Groups (7) | `list_groups` · `create_group` · `send_group_message` · `add_group_participants` · … |
-| Bulk campaigns (4) | `create_bulk_campaign` · `get_bulk_job_status` · `pause_bulk_job` · `resume_bulk_job` |
-| Webhooks (7) | `get_webhook_config` · `set_webhook` · `test_webhook` · `replay_webhook_delivery` · … |
-| Omdaa Mail (13) | `list_mailboxes` · `create_mailbox` · `send_mail` · `list_mail_messages` · … |
-| Integrations (9) | Omdaa AI · n8n bots · Free API config/stats |
-| Geo links (3) | `list_geo_links` · `create_geo_link` · `delete_geo_link` |
-| Account & health (5) | `get_profile` · `update_profile` · `get_account_stats` · `get_mcp_usage` · `get_health` |
-| API keys (4) | `list_api_keys` · create/revoke/rotate (**JWT only** for mutations) |
+See the generated catalog **[docs/MCP-TOOLS.md](../../docs/MCP-TOOLS.md)** (from committed `docs/mcp/catalog.tools.json`). Highlights:
 
-Full names + descriptions: **[docs/MCP-TOOLS.md](../../docs/MCP-TOOLS.md)**.
+| Area | Notes |
+|------|--------|
+| WhatsApp | Sessions, messaging, inbox, groups, bulk, webhooks, media |
+| **Omdaa Mail** | **32 MCP tools** + REST guide [docs/mail/README.md](../../docs/mail/README.md) |
+| Support | `support_*` ticket tools |
+| Geo | Links + analytics |
+| Integrations | OpenAI / n8n bots |
+| API keys | JWT required for create/revoke/rotate |
 
 Destructive tools require `confirm: true`.
 
-## Production check (2026-11-03)
+## Production check
 
-Verified against production catalog in Omdaa backend:
+Refresh snapshots:
 
-- MCP health payload → `mcp: 2.4.0`
-- Tool registry → **109** tools (`MCP_TOOLS_BASE` 61 + extension 47 + health)
-- Coverage includes Mail, Groups, Bulk, Polls, AI assist (`summarize_chat` / `suggest_reply`), session diagnostics
+```bash
+node scripts/fetch-mcp-catalog.mjs
+node scripts/validate-mcp-catalog.mjs
+```
+
+Expected: **MCP 2.5.0**, **138** tools (`GET /api/v1/mcp/info`).
 
 ## Local test (developers)
 
